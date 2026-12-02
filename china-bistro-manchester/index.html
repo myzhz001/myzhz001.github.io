@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-theme="midnight-luxe">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -367,6 +367,7 @@
       overflow: hidden;
       color: #fff;
       background-image: url(../photos/restaurant-hero-001.jpg);
+      background-image: image-set(url("../photos/restaurant-hero-001-1400.webp") type("image/webp"), url("../photos/restaurant-hero-001.jpg") type("image/jpeg"));
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -837,6 +838,12 @@
       margin-top: 18px;
     }
 
+    /* ── QR Codes ── */
+    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; margin-top: 24px; }
+    .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
+    .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
+
     .site-footer {
       padding: 30px 0;
       color: rgba(255,255,255,0.82);
@@ -1206,13 +1213,70 @@
     [data-lang="zh"] .signature-card blockquote { line-height: 1.55; }
     [data-lang="zh"] .review-card blockquote,
     [data-lang="zh"] .signature-card blockquote { font-family: var(--font-body); font-style: normal; }
-  
-    /* ── QR Codes ── */
-    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 24px; }
-    .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
-    .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
   </style>
+<style id="hero-responsive">@media (max-width: 800px) { .hero { background-image: image-set(url("../photos/restaurant-hero-001-800.webp") type("image/webp"), url("../photos/restaurant-hero-001.jpg") type("image/jpeg")); } }</style>
+<link rel="preload" as="image" type="image/webp" href="../photos/restaurant-hero-001-800.webp" media="(max-width: 800px)">
+<link rel="preload" as="image" type="image/webp" href="../photos/restaurant-hero-001-1400.webp" media="(min-width: 801px)">
+<style id="modern-shared">
+/* modern.css — shared layer injected into every built page by scripts/enhance_html.py.
+   Additive only: low-specificity (:where) rules that no template rule depends on.
+   Template-specific layout stays in the template. */
+
+/* Anchor targets clear the sticky header. */
+:where(section[id], [id="contact"]) { scroll-margin-top: 72px; }
+
+/* Card polish on devices that hover; no motion when the visitor asks for none. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.service-card, .menu-card) {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  :where(.service-card, .menu-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* The colour picker is a sales aid for the first screen. Fixed, it covered headings on
+   every later screen; anchored to the page it scrolls away with the hero. */
+.theme-switcher { position: absolute; }
+
+/* Full-bleed card photo: the global `img { max-width: 100% }` capped the image at the
+   card's content width, leaving a strip of white on the right. */
+.menu-card__image { max-width: none; }
+
+/* Phone header: the business name must not be cut to "Golden …". */
+@media (max-width: 480px) {
+  .lang-btn { padding-inline: 8px; font-size: 0.72rem; }
+  .site-nav__name { font-size: clamp(1rem, 4.6vw, 1.25rem); }
+  /* a long name wraps to two lines instead of ending in "…" */
+  .site-nav__name { white-space: normal; line-height: 1.12; display: -webkit-box;
+                    -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+
+/* Sticky call bar: drawn icons instead of emoji (emoji render differently on every phone). */
+.mobile-call-bar__icon {
+  font-size: 0; line-height: 0; flex: none;
+  width: 22px; height: 22px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.mobile-call-bar__phone .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z'/%3E%3C/svg%3E");
+}
+.mobile-call-bar__directions .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+
+/* Computed opening status (scripts/enhance_html.py + open_status.js). */
+.status--closed { opacity: 0.85; }
+
+/* Salon, service and contractor pages hid the whole right-hand header group on phones,
+   language buttons included, so a phone visitor could not switch language. Show the
+   buttons; the phone number and call button stay hidden there (the sticky bar has them). */
+@media (max-width: 767px) {
+  .site-nav__actions { display: flex; }
+  .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
+}
+</style>
 </head>
 <body>
   <div class="site-shell">
@@ -1223,9 +1287,9 @@
           <span class="site-nav__name">China Bistro</span>
         </a>
         <div class="lang-switcher" role="group" aria-label="Language / 语言 / Idioma">
-          <button class="lang-btn active" data-lang="en" title="English">🇺🇸 EN</button>
-          <button class="lang-btn" data-lang="zh" title="中文">🇨🇳 中文</button>
-          <button class="lang-btn" data-lang="es" title="Español">🇲🇽 ES</button>
+          <button class="lang-btn active" data-lang="en" title="English">EN</button>
+          <button class="lang-btn" data-lang="zh" title="中文">中文</button>
+          <button class="lang-btn" data-lang="es" title="Español">ES</button>
         </div>
         <div class="site-nav__actions" aria-label="Quick actions">
           <a class="site-nav__phone" href="tel:+16362203144">(636) 220-3144</a>
@@ -1243,7 +1307,7 @@
           <div class="hero__badges" aria-label="Restaurant highlights">
             <span class="pill">📍 Manchester</span>
             <span class="pill"><span class="lang-en">🍽 10 Years Serving</span><span class="lang-zh">🍽 10 年老店</span><span class="lang-es">🍽 10 Años sirviendo</span></span>
-            <span class="pill status--open">Open Now</span>
+            <span class="pill status--open" data-open-status>Open Now</span>
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:+16362203144"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
@@ -1274,26 +1338,26 @@
           </div>
           <div class="menu-grid">
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-pho-vietnamese-soups-001.jpg" alt="Pho & Vietnamese Soups" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-pho-vietnamese-soups-001.jpg" alt="Pho & Vietnamese Soups" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-pho-vietnamese-soups-001-480.webp 480w, ../photos/restaurant-dish-pho-vietnamese-soups-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="menu-card__badge"><span class="lang-en">Fan Favorite</span><span class="lang-zh">人气之选</span><span class="lang-es">Favorito</span></span>
               <h3 class="menu-card__title"><span class="lang-en">Pho & Vietnamese Soups</span><span class="lang-zh">越式牛肉粉与汤品</span><span class="lang-es">Pho y sopas vietnamitas</span></h3>
               <p class="menu-card__description"><span class="lang-en">Traditional beef pho, chicken pho, and Vietnamese-style noodle soups — rich broth simmered for hours, served with fresh herbs and bean sprouts.</span><span class="lang-zh">传统牛肉粉、鸡肉粉和越式汤面——浓郁高汤慢炖数小时，配新鲜香草和豆芽上桌。</span><span class="lang-es">Pho de res tradicional, pho de pollo y sopas vietnamitas — caldo rico cocido a fuego lento por horas, servido con hierbas frescas y brotes de soja.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the beef pho</span><span class="lang-zh">推荐：推荐牛肉粉</span><span class="lang-es">Pruebe: Pruebe el pho de res</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-chinese-stir-fry-001.jpg" alt="Chinese Stir-Fry" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-chinese-stir-fry-001.jpg" alt="Chinese Stir-Fry" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-chinese-stir-fry-001-480.webp 480w, ../photos/restaurant-dish-chinese-stir-fry-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Chinese Stir-Fry</span><span class="lang-zh">中式炒菜</span><span class="lang-es">Salteados chinos</span></h3>
               <p class="menu-card__description"><span class="lang-en">Kung pao chicken, General Tso's, beef with broccoli, and Szechuan-spiced dishes — authentic wok cooking with flavors Manchester regulars say remind them of home.</span><span class="lang-zh">宫保鸡丁、左宗棠鸡、西兰花牛肉、四川风味菜——正宗镬气炒菜，Manchester 老客说这味道让他们想起家。</span><span class="lang-es">Pollo kung pao, General Tso, carne con brócoli y platos al estilo Szechuan — cocina auténtica al wok con sabores que los clientes de Manchester dicen que les recuerdan a casa.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the kung pao chicken</span><span class="lang-zh">推荐：推荐宫保鸡丁</span><span class="lang-es">Pruebe: Pruebe el pollo kung pao</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-rice-noodle-dishes-001.jpg" alt="Rice & Noodle Dishes" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-rice-noodle-dishes-001.jpg" alt="Rice & Noodle Dishes" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-rice-noodle-dishes-001-480.webp 480w, ../photos/restaurant-dish-rice-noodle-dishes-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Rice & Noodle Dishes</span><span class="lang-zh">米饭与面食</span><span class="lang-es">Arroz y fideos</span></h3>
               <p class="menu-card__description"><span class="lang-en">House fried rice, lo mein, pan-fried noodles, and BBQ pork rice plates — generous portions that the St. Louis Asian food community calls the best value around.</span><span class="lang-zh">招牌炒饭、捞面、煎面、叉烧饭——分量十足，被圣路易斯亚洲美食圈公认为最超值的选择。</span><span class="lang-es">Arroz frito de la casa, lo mein, fideos fritos y platos de arroz con cerdo BBQ — porciones generosas que la comunidad gastronómica asiática de St. Louis considera la mejor relación calidad-precio.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the BBQ pork fried rice</span><span class="lang-zh">推荐：推荐叉烧炒饭</span><span class="lang-es">Pruebe: Pruebe el arroz frito con cerdo BBQ</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-dumplings-dim-sum-001.jpg" alt="Dumplings & Dim Sum" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-dumplings-dim-sum-001.jpg" alt="Dumplings & Dim Sum" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-dumplings-dim-sum-001-480.webp 480w, ../photos/restaurant-dish-dumplings-dim-sum-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Dumplings & Dim Sum</span><span class="lang-zh">饺子与点心</span><span class="lang-es">Dumplings y dim sum</span></h3>
               <p class="menu-card__description"><span class="lang-en">Steamed pork dumplings, pan-fried potstickers, spring rolls, and egg rolls — handmade in the traditional style, available fresh every day.</span><span class="lang-zh">猪肉蒸饺、煎锅贴、春卷、蛋卷——传统手工制作，每天新鲜供应。</span><span class="lang-es">Dumplings de cerdo al vapor, potstickers fritos, rollos primavera y rollos de huevo — hechos a mano de forma tradicional, disponibles frescos cada día.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the pork potstickers</span><span class="lang-zh">推荐：推荐猪肉锅贴</span><span class="lang-es">Pruebe: Pruebe los potstickers de cerdo</span></span>
@@ -1367,7 +1431,13 @@
             </article>
           </div>
           <div class="reviews-footer">
-            <a class="link-arrow" href="https://maps.google.com/?q=China+Bistro+Manchester+MO+14246+Manchester+Rd" target="_blank" rel="noopener"><span class="lang-en">Read all 170 reviews on Google</span><span class="lang-zh">查看全部 170 条 Google 评价</span><span class="lang-es">Leer las 170 reseñas en Google</span></a>
+            <div class="qr-row">
+              <a class="link-arrow" href="https://maps.google.com/?q=China+Bistro+Manchester+MO+14246+Manchester+Rd" target="_blank" rel="noopener"><span class="lang-en">Read reviews on Google</span><span class="lang-zh">在 Google 查看评价</span><span class="lang-es">Leer reseñas en Google</span></a>
+              <div class="qr-block">
+                <img id="qr-review" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAACi0lEQVR4nO3ZTY6kMAyGYUt1AI7E1TkSB0DKFLY/J6nQpVEvZ94sKH78dG+s2Bhrv1yHIZFIJBKJRP5D0nK9mi5fzfbTD2bvqPvBqagdiVylX7QzA97HK4Li3lFnPRiJ/JB3anm62dbacC/SrT/1tEQiv8p7tzq2O/veh4/sQyL/Qu4RqioY2RchSOQ36T8loxT2ZLT8u0MwEvlDN95TcD0oColcZV/v2+/ad3gBHM4qQWshkZNUar10X9uYxVRgW0OQyCe5NTVRPhXwS2VfVMbDzJDIRxkX1T/5aKDO/EG95T30YEhk9ko6y748AvJSabn08UhkLS9yeXvToR6EHEKQyEkeMZO8T4dZ9xVlz7exaNP7QiJXGZuXF7tqrGweeK9VEImU1Bggv43E19rXUAW1eV31v5DIh+zrm1eNkjQasGF2iUT+IHN7upRkmmurPPpQ6TH7kEi9s1mUOKvV01JveZ9VEInMXNIkMvetNpbCiPeieC8k8kFmqz1kmuVHtuMzDz+/kiCRkk2rWqe9mnP/0mbTtAmJnGVrap083fxyyLRKxoepABIZjzKrLgVYdt45JNCwUjUSiVylv9EpvuU8SXlY5TFrJBK5SN25rOdhblRb/zbSnyKRDzIH2dMOVqsnXrRYSOSjVL/tta/u2YjakJZI5CzVfnfUaq6tmYGNHToSOcm+/Hk+i/b7GnJumB4gkZPM3LLMubzaNM32EM/NfamCSGTe9p+zXuvq7Lj/RMWvkyUkcnijUxXUSHvXfMD6ihREIr/K6XNbnOWulgiJ/C53xdtcFKM5P77sYMj/XPrPWaHxbcSsTyd74iGRTzJXL3FKt3bmo6FNRyJX+YuFRCKRSCQS+Y/IP/myyVE8/UR1AAAAAElFTkSuQmCC" alt="QR code to leave a review">
+                <span class="qr-block__label">⭐ Scan to Leave a Review</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1383,9 +1453,9 @@
             <article class="contact-card">
               <div class="contact-card__top">
                 <h3 class="contact-card__heading"><span class="lang-en">Hours &amp; Contact</span><span class="lang-zh">营业时间</span><span class="lang-es">Horario y contacto</span></h3>
-                <span class="contact-status status--open">Open Now</span>
+                <span class="contact-status status--open" data-open-status>Open Now</span>
               </div>
-              <p class="today-hours"><span class="lang-en">Today: </span><span class="lang-zh">今日：</span><span class="lang-es">Hoy: </span>10:30 AM – 7:00 PM</p>
+              <p class="today-hours"><span class="lang-en">Today: </span><span class="lang-zh">今日：</span><span class="lang-es">Hoy: </span><span data-today-hours>10:30 AM – 7:00 PM</span></p>
               <table class="hours-table" aria-label="Weekly restaurant hours">
                 <tbody>
                   <tr>
@@ -1418,20 +1488,18 @@
                   </tr>
                 </tbody>
               </table>
-              <div style="display:flex; align-items:flex-start; gap:20px; flex-wrap:wrap;">
-                <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-                  <ul class="contact-list" aria-label="Restaurant contact details">
-                                  <li class="contact-list__item">
-                                    <span class="contact-list__icon" aria-hidden="true">☎</span>
-                                    <span><a href="tel:+16362203144">(636) 220-3144</a></span>
-                                  </li>
-                                </ul>
-                  <div class="contact-actions">
-                                  <a class="button button--primary" href="tel:+16362203144"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
-                                </div>
+              <ul class="contact-list" aria-label="Restaurant contact details">
+                <li class="contact-list__item">
+                  <span class="contact-list__icon" aria-hidden="true">☎</span>
+                  <span><a href="tel:+16362203144">(636) 220-3144</a></span>
+                </li>
+              </ul>
+              <div style="display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+                <div class="contact-actions" style="flex:1; min-width:180px;">
+                  <a class="button button--primary" href="tel:+16362203144"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
                 </div>
                 <div class="qr-block">
-                  <img id="qr-vcard" class="qr-block__img" alt="QR code to save our contact">
+                  <img id="qr-vcard" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjoAAAI6AQAAAAAGM99tAAAEL0lEQVR4nO3aQW7jSgwEUAI+gI6kq+tIOoABjtWsIik5Awzw/4IBqheJY3c/bUypmh3z/2ccJkiQIEGCBAkSJEiQoDtkGC+3/Xxdb9vng5Pv4YPPe8d6da3YTy7aBQkaC60//HwFCcjfttzA16d7XjXey7WCBM2ETnxmtr1RHVks8d7x+YHLbLyCsWIECRoOYWUbwD/zL2jzvJYgQb8Ietzey4srLG2tFCToV0D87HHf7+/l8kw5ba0gQSMhDMz6tx9cJEjQWKiNzOWceiuRw3p19GWCBA2EkMZzrFYhHgNVCe9sH66daaYhQYKmQn61CkFGonlhA4rBOrlGzzb+iDWCBM2Cjvtpz/X9j3t8tArXFHZaojrs5xIRJGgSxHfQE+cu1PgYcFRCZXXGHwYcQYJGQmtUmKlzH8tyiGfBlhmI5z6CBM2FOHoQx83fMuW0cjBj8vnOR4IEzYHipm7WVy630ov3TA/o1n0RJGggdA2urDN4pBfGecvkk52WH2ONIEFzoAgpmBrf+tqKmr0YZq7RQvx3iQgSNAhyz+Wxkp1DanAbWR0ZFyRoNmQtqWSX0KoI7Pb/VWsXGo8BQYKGQjG/Ek0m9BXY41W2YFrZHF9bUUGCZkG3mL4+447TonZaTRhr5y+BXZCgOVAt52bT64FwVJ98zTuBezZeBAkaCbUIcw3c2a0PxBoe9LRPdkGCxkLZ4TZsNnOcCPE3HFPiCi5I0FSIOab63zR6T9y9ToCekwUJGgnleTsyS+0zWSLxqhqJ6cYQJGgmZJlU8l+mjiyH/AAVk4c/a+yCBE2FsNlkvxDuesVdKLJNW/lTk0WQoFFQ/9Zv+LNtRXf2UupTvvd+1JogQZMgxJUcl4GXJ4sgwgwTDaY8A7sgQcMgntDH/Mg2jliDTenGOtm5AlMECRoLYbljfmX1eAxwA8rDn74VFSRoNGTYgLrnjvO2C10DFzREd/8+zBQkaBxU/UI2WZDLUQ7Rh3nxgZCH+IIEzYXa8Xs9AbI6onbOLJbbBZ/JX5CgOVAt5/d/DZZI3O1jyqonnHL6d/tQkKBhEG7lTOh53+ei1jnMZnmMXZCgqRASjeP7H1PzPfy5VnEr+mjGCBI0F4rd5ZHBJWcxx1g7vVz1FLggQYMhy5bJyR1n7DNPPhCqJsowdscFCRoJtUX9fm4tvVSHkdo1no1xQYJGQTVYDmZVGNx78uZ/5FNhz3WCBE2E+I2vW3l/ArBL+CZU7323DwUJmgTFd/0+P/8fBT/W/C3zu/dXggQNhSqzMI27e7ZWoia4Ua3ze/yPiiBBvwGyNvUWa7JYbrtVQYJ+A8RGIjIL7vaM6cg760SzDn8ECZoLrV8n7vtoo2w4zESEMV4mLx2Td0GCxkIYdfN/sZHI1H47BkL7sJ2BChI0EfrvQ5AgQYIECRIkSJAgQQX9ARKPVPIm5qSmAAAAAElFTkSuQmCC" alt="QR code to save our contact">
                   <span class="qr-block__label">📱 Scan to Save Contact</span>
                 </div>
               </div>
@@ -1525,8 +1593,8 @@
 <!-- DEMO ONLY: Theme switcher — remove before client handoff -->
 <div class="theme-switcher" role="group" aria-label="Choose color theme">
   <span class="theme-switcher__label">Choose Your Color</span>
-  <button class="theme-btn active" data-theme="crimson-heritage" title="Crimson Heritage"></button>
-  <button class="theme-btn" data-theme="midnight-luxe" title="Midnight Luxe"></button>
+  <button class="theme-btn" data-theme="crimson-heritage" title="Crimson Heritage"></button>
+  <button class="theme-btn active" data-theme="midnight-luxe" title="Midnight Luxe"></button>
   <button class="theme-btn" data-theme="mocha-warmth" title="Mocha Warmth"></button>
   <button class="theme-btn" data-theme="forest-calm" title="Forest Calm"></button>
   <button class="theme-btn" data-theme="slate-modern" title="Slate Modern"></button>
@@ -1574,24 +1642,74 @@
         });
       });
     })();
-      (function () {
-      var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
-      s.onload = function () {
-        function makeQR(id, data) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          try {
-            var qr = qrcode(0, "M");
-            qr.addData(data);
-            qr.make();
-            el.src = qr.createDataURL(4, 0);
-          } catch (e) { el.style.display = "none"; }
-        }
-        makeQR("qr-vcard", "BEGIN:VCARD\nVERSION:3.0\nFN:China Bistro — Authentic Chinese & Vietnamese in Manchester, MO\nTEL;TYPE=WORK,VOICE:+16362203144\nURL:https://myzhz001.github.io/china-bistro-manchester/\nEND:VCARD");
-      };
-      document.body.appendChild(s);
-    })();
   </script>
+<script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "10:30 AM – 7:00 PM", "open": 630, "close": 1140}, {"raw": "10:30 AM – 7:00 PM", "open": 630, "close": 1140}, {"raw": "10:30 AM – 7:00 PM", "open": 630, "close": 1140}, {"raw": "10:30 AM – 7:00 PM", "open": 630, "close": 1140}, {"raw": "10:30 AM – 7:00 PM", "open": 630, "close": 1140}, {"raw": "10:30 AM – 7:30 PM", "open": 630, "close": 1170}, {"raw": "10:30 AM – 7:30 PM", "open": 630, "close": 1170}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
+<script id="open-status">
+/* open_status.js — injected by scripts/enhance_html.py together with
+   a JSON data block (element id: open-status-data).
+
+   Replaces the build-time "Open Now" text and "Today: …" hours with values computed
+   when the page is viewed, in the shop's own time zone. If today's hours are not in
+   the data, the status element is removed: the page then makes no claim. */
+(function () {
+  var holder = document.getElementById("open-status-data");
+  if (!holder) return;
+  var cfg;
+  try { cfg = JSON.parse(holder.textContent); } catch (e) { cfg = null; }
+  var statusEls = document.querySelectorAll("[data-open-status]");
+  var todayEls = document.querySelectorAll("[data-today-hours]");
+
+  function removeStatus() {
+    statusEls.forEach(function (el) { el.remove(); });
+  }
+
+  var parts = null;
+  try {
+    if (cfg) {
+      parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: cfg.tz, weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+    }
+  } catch (e) { parts = null; }
+  if (!cfg || !parts) { removeStatus(); return; }
+
+  var get = function (type) {
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+    return "";
+  };
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var dayIndex = names.indexOf(get("weekday"));
+  var minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+  if (dayIndex < 0 || isNaN(minutes)) { removeStatus(); return; }
+
+  var today = cfg.days[dayIndex];
+  var yesterday = cfg.days[(dayIndex + 6) % 7];
+  if (!today) { removeStatus(); return; }
+
+  todayEls.forEach(function (el) { el.textContent = today.raw; });
+
+  function spansMidnight(day) { return day && day.open != null && day.close < day.open; }
+  var open = false;
+  if (today.open != null) {
+    open = spansMidnight(today) ? minutes >= today.open : (minutes >= today.open && minutes < today.close);
+  }
+  if (!open && spansMidnight(yesterday)) open = minutes < yesterday.close;
+
+  var text = open ? cfg.text.open : cfg.text.closed;
+  statusEls.forEach(function (el) {
+    el.classList.remove("status--open", "status--closed");
+    el.classList.add(open ? "status--open" : "status--closed");
+    el.textContent = "";
+    Object.keys(text).forEach(function (lang) {
+      // only languages this page can switch to; others would show next to the English
+      if (lang !== "en" && !document.querySelector('.lang-btn[data-lang="' + lang + '"]')) return;
+      var span = document.createElement("span");
+      span.className = "lang-" + lang;
+      span.textContent = text[lang];
+      el.appendChild(span);
+    });
+  });
+})();
+</script>
 </body>
 </html>

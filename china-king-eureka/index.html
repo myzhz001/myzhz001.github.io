@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-theme="mocha-warmth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -367,6 +367,7 @@
       overflow: hidden;
       color: #fff;
       background-image: url(../photos/restaurant-hero-002.jpg);
+      background-image: image-set(url("../photos/restaurant-hero-002-1344.webp") type("image/webp"), url("../photos/restaurant-hero-002.jpg") type("image/jpeg"));
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -837,6 +838,12 @@
       margin-top: 18px;
     }
 
+    /* ── QR Codes ── */
+    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; margin-top: 24px; }
+    .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
+    .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
+
     .site-footer {
       padding: 30px 0;
       color: rgba(255,255,255,0.82);
@@ -1206,13 +1213,70 @@
     [data-lang="zh"] .signature-card blockquote { line-height: 1.55; }
     [data-lang="zh"] .review-card blockquote,
     [data-lang="zh"] .signature-card blockquote { font-family: var(--font-body); font-style: normal; }
-  
-    /* ── QR Codes ── */
-    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 24px; }
-    .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
-    .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
   </style>
+<style id="hero-responsive">@media (max-width: 800px) { .hero { background-image: image-set(url("../photos/restaurant-hero-002-800.webp") type("image/webp"), url("../photos/restaurant-hero-002.jpg") type("image/jpeg")); } }</style>
+<link rel="preload" as="image" type="image/webp" href="../photos/restaurant-hero-002-800.webp" media="(max-width: 800px)">
+<link rel="preload" as="image" type="image/webp" href="../photos/restaurant-hero-002-1344.webp" media="(min-width: 801px)">
+<style id="modern-shared">
+/* modern.css — shared layer injected into every built page by scripts/enhance_html.py.
+   Additive only: low-specificity (:where) rules that no template rule depends on.
+   Template-specific layout stays in the template. */
+
+/* Anchor targets clear the sticky header. */
+:where(section[id], [id="contact"]) { scroll-margin-top: 72px; }
+
+/* Card polish on devices that hover; no motion when the visitor asks for none. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.service-card, .menu-card) {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  :where(.service-card, .menu-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* The colour picker is a sales aid for the first screen. Fixed, it covered headings on
+   every later screen; anchored to the page it scrolls away with the hero. */
+.theme-switcher { position: absolute; }
+
+/* Full-bleed card photo: the global `img { max-width: 100% }` capped the image at the
+   card's content width, leaving a strip of white on the right. */
+.menu-card__image { max-width: none; }
+
+/* Phone header: the business name must not be cut to "Golden …". */
+@media (max-width: 480px) {
+  .lang-btn { padding-inline: 8px; font-size: 0.72rem; }
+  .site-nav__name { font-size: clamp(1rem, 4.6vw, 1.25rem); }
+  /* a long name wraps to two lines instead of ending in "…" */
+  .site-nav__name { white-space: normal; line-height: 1.12; display: -webkit-box;
+                    -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+
+/* Sticky call bar: drawn icons instead of emoji (emoji render differently on every phone). */
+.mobile-call-bar__icon {
+  font-size: 0; line-height: 0; flex: none;
+  width: 22px; height: 22px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.mobile-call-bar__phone .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z'/%3E%3C/svg%3E");
+}
+.mobile-call-bar__directions .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+
+/* Computed opening status (scripts/enhance_html.py + open_status.js). */
+.status--closed { opacity: 0.85; }
+
+/* Salon, service and contractor pages hid the whole right-hand header group on phones,
+   language buttons included, so a phone visitor could not switch language. Show the
+   buttons; the phone number and call button stay hidden there (the sticky bar has them). */
+@media (max-width: 767px) {
+  .site-nav__actions { display: flex; }
+  .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
+}
+</style>
 </head>
 <body>
   <div class="site-shell">
@@ -1223,9 +1287,9 @@
           <span class="site-nav__name">China King</span>
         </a>
         <div class="lang-switcher" role="group" aria-label="Language / 语言 / Idioma">
-          <button class="lang-btn active" data-lang="en" title="English">🇺🇸 EN</button>
-          <button class="lang-btn" data-lang="zh" title="中文">🇨🇳 中文</button>
-          <button class="lang-btn" data-lang="es" title="Español">🇲🇽 ES</button>
+          <button class="lang-btn active" data-lang="en" title="English">EN</button>
+          <button class="lang-btn" data-lang="zh" title="中文">中文</button>
+          <button class="lang-btn" data-lang="es" title="Español">ES</button>
         </div>
         <div class="site-nav__actions" aria-label="Quick actions">
           <a class="site-nav__phone" href="tel:+16365877888">(636) 587-7888</a>
@@ -1243,7 +1307,7 @@
           <div class="hero__badges" aria-label="Restaurant highlights">
             <span class="pill">📍 Eureka</span>
             <span class="pill"><span class="lang-en">🍽 15 Years Serving</span><span class="lang-zh">🍽 15 年老店</span><span class="lang-es">🍽 15 Años sirviendo</span></span>
-            <span class="pill status--open">Open Now</span>
+            <span class="pill status--open" data-open-status>Open Now</span>
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:+16365877888"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
@@ -1274,26 +1338,26 @@
           </div>
           <div class="menu-grid">
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-crab-rangoon-001.jpg" alt="Crab Rangoon" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-crab-rangoon-001.jpg" alt="Crab Rangoon" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-crab-rangoon-001-480.webp 480w, ../photos/restaurant-dish-crab-rangoon-001-800.webp 800w, ../photos/restaurant-dish-crab-rangoon-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="menu-card__badge"><span class="lang-en">Fan Favorite</span><span class="lang-zh">人气之选</span><span class="lang-es">Favorito</span></span>
               <h3 class="menu-card__title"><span class="lang-en">Crab Rangoon</span><span class="lang-zh">炸蟹角</span><span class="lang-es">Crab Rangoon</span></h3>
               <p class="menu-card__description"><span class="lang-en">Golden-fried wontons filled with creamy crab and cream cheese. Reviewers call them "awesome" — a fan favorite that disappears fast. Perfect starter or a shareable snack.</span><span class="lang-zh">金黄酥脆的馄饨皮包裹奶油蟹肉和奶酪。食客们称赞「太棒了」——人气之选，上桌就秒光。最佳开胃小食。</span><span class="lang-es">Wontons fritos dorados rellenos de cangrejo cremoso y queso crema. Los clientes los llaman "increíbles" — un favorito que desaparece rápido. Perfecto como entrada o para compartir.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the Crab Rangoon</span><span class="lang-zh">推荐：推荐炸蟹角</span><span class="lang-es">Pruebe: Pruebe el Crab Rangoon</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-fried-rice-001.jpg" alt="Fried Rice" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-fried-rice-001.jpg" alt="Fried Rice" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-fried-rice-001-480.webp 480w, ../photos/restaurant-dish-fried-rice-001-800.webp 800w, ../photos/restaurant-dish-fried-rice-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Fried Rice</span><span class="lang-zh">炒饭</span><span class="lang-es">Arroz frito</span></h3>
               <p class="menu-card__description"><span class="lang-en">Wok-tossed fried rice with fresh vegetables and your choice of protein. Customers call it the freshest fried rice they've had — made to order, every time, never pre-cooked.</span><span class="lang-zh">新鲜蔬菜和自选蛋白质一起大火翻炒。客人们说这是他们吃过最新鲜的炒饭——每份现点现炒，从不预制。</span><span class="lang-es">Arroz salteado al wok con vegetales frescos y su elección de proteína. Los clientes dicen que es el arroz frito más fresco que han probado — hecho al momento, siempre, nunca precocido.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the fried rice</span><span class="lang-zh">推荐：推荐炒饭</span><span class="lang-es">Pruebe: Pruebe el arroz frito</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-general-tsos-chicken-001.jpg" alt="General Tso's Chicken" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-general-tsos-chicken-001.jpg" alt="General Tso's Chicken" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-general-tsos-chicken-001-480.webp 480w, ../photos/restaurant-dish-general-tsos-chicken-001-800.webp 800w, ../photos/restaurant-dish-general-tsos-chicken-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">General Tso's Chicken</span><span class="lang-zh">左宗棠鸡</span><span class="lang-es">Pollo General Tso</span></h3>
               <p class="menu-card__description"><span class="lang-en">Crispy chicken in a savory-sweet General Tso sauce — the dish that keeps regulars coming back. The sauce is house-made with a depth of flavor that sets it apart from typical takeout.</span><span class="lang-zh">酥脆鸡块裹上咸甜适口的左宗棠酱汁——这道菜让回头客一再光顾。酱汁由店家自制，层次丰富，远超一般外卖水准。</span><span class="lang-es">Pollo crujiente en salsa agridulce General Tso — el plato que hace que los clientes regresen. La salsa es hecha en casa con una profundidad de sabor que lo distingue de la comida para llevar típica.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the General Tso</span><span class="lang-zh">推荐：推荐左宗棠鸡</span><span class="lang-es">Pruebe: Pruebe el General Tso</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-lunch-specials-001.jpg" alt="Lunch Specials" loading="lazy">
+              <img class="menu-card__image" src="../photos/restaurant-dish-lunch-specials-001.jpg" alt="Lunch Specials" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-lunch-specials-001-480.webp 480w, ../photos/restaurant-dish-lunch-specials-001-800.webp 800w, ../photos/restaurant-dish-lunch-specials-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Lunch Specials</span><span class="lang-zh">午餐特惠</span><span class="lang-es">Especiales del almuerzo</span></h3>
               <p class="menu-card__description"><span class="lang-en">Daily lunch specials available Tuesday through Friday starting at 10:30 AM. Includes your choice of entree with fried rice or lo mein — great value with the same quality as the dinner menu.</span><span class="lang-zh">每日午餐特惠，周二至周五上午10:30起供应。含自选主菜搭配炒饭或捞面——超值午餐，品质与正餐一致。</span><span class="lang-es">Especiales diarios de almuerzo disponibles de martes a viernes desde las 10:30 AM. Incluye su elección de plato principal con arroz frito o lo mein — gran valor con la misma calidad del menú de cena.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Ask about lunch specials</span><span class="lang-zh">推荐：了解午餐特惠</span><span class="lang-es">Pruebe: Pregunte por los especiales</span></span>
@@ -1367,7 +1431,13 @@
             </article>
           </div>
           <div class="reviews-footer">
-            <a class="link-arrow" href="https://www.google.com/maps/search/China+King+185+Eureka+Towne+Center+Dr+Eureka+MO+63025" target="_blank" rel="noopener"><span class="lang-en">Read all 203 reviews on Google</span><span class="lang-zh">查看全部 203 条 Google 评价</span><span class="lang-es">Leer las 203 reseñas en Google</span></a>
+            <div class="qr-row">
+              <a class="link-arrow" href="https://www.google.com/maps/search/China+King+185+Eureka+Towne+Center+Dr+Eureka+MO+63025" target="_blank" rel="noopener"><span class="lang-en">Read reviews on Google</span><span class="lang-zh">在 Google 查看评价</span><span class="lang-es">Leer reseñas en Google</span></a>
+              <div class="qr-block">
+                <img id="qr-review" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAADCElEQVR4nO3aTY6zMAyA4UgcgCNxdY6UA1TKV/ybtsynAXcxizcLhpY8mY3lxKZtVMbe4HA4HA6Hw+F/iTcby2hbb8/vutwtzwnro7091bHB4UUuHw5kl/FEstB+oEPKQv7UBRxe4UcwRpQ+Z2WUypIt5tlqcPj3eGvrsAnHna02Hrqa5lA4/MvcvvbwlQ16GxbIcPg3ufyZnjmShWRK+83+Dof/ntuwHfl/F58Khxd5Dnk03e0nhW8OOPw+l69tlx62LT8vIzLnMVVOibLIepZp4fDL/Cg3Vq859qh+9VjYI167cR1weIlHgHY/FrbMkloHvyTSDQ4v8qnT0mRbtosGsoZv88jdP1IlHH6d6/zh8WqbsWzQfufIu39weJXbmLt6djaUaNaLj0PC4VWeRW6eA3M137QtpdqhEQ6v8dyMNWit+s3vEnltDIcXuUXpVN/GrB6/YInXHRrNcHiN55kvo1TT4shzYFQkH+0+OPwOj/l25uv285SXYnjMH+HwKt/luBdZcry85EipIW3z4PASlyc2QSIyOs2bPM30CYd/j6/RwfPDoF9axHA8GO/FCBx+g1vjJbp62VXusSNHWRIbORxe5VO82liGFR7eePHx9moDDr/BbWjjJcpd/QVLiwOip9STEhgOv87jbYVMFynfq4w+oK3WPXzh8Pu8zS9qP+6yDm5TbwYOr/LpHCidPjkMLuM0c7aTEhgOv8q1l2L58qHSvtPa+DEj+YcbHF7jkgLtbo1teXqNZm86phwKhxe5jdcEqTuyR67OmIMbDi9y34L9h1JzvrRU2aw3M68Gh9/mliB7ZMQ1iuHj+qtTJRx+jeeYK93Ym3d32Zs5y7Rw+BXuT21v9l3as2T2/LaeD+DwGpcPIzOipsUl0mfz2mTkknB4kU8R6SfCEb9WsQL55/0dDq/wPBZqHaKrRad5jEc7KUbg8CK3tKjlboSq18ZDj4o/pEo4/AKXP879HDg3Y5oeGtu8VcPhFW5jmXNjdF90td25LQ6H1/jdAYfD4XA4HA7/K/wfouO38BfNA8wAAAAASUVORK5CYII=" alt="QR code to leave a review">
+                <span class="qr-block__label">⭐ Scan to Leave a Review</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1383,9 +1453,9 @@
             <article class="contact-card">
               <div class="contact-card__top">
                 <h3 class="contact-card__heading"><span class="lang-en">Hours &amp; Contact</span><span class="lang-zh">营业时间</span><span class="lang-es">Horario y contacto</span></h3>
-                <span class="contact-status status--open">Open Now</span>
+                <span class="contact-status status--open" data-open-status>Open Now</span>
               </div>
-              <p class="today-hours"><span class="lang-en">Today: </span><span class="lang-zh">今日：</span><span class="lang-es">Hoy: </span>10:30 AM – 8:30 PM</p>
+              <p class="today-hours"><span class="lang-en">Today: </span><span class="lang-zh">今日：</span><span class="lang-es">Hoy: </span><span data-today-hours>10:30 AM – 8:30 PM</span></p>
               <table class="hours-table" aria-label="Weekly restaurant hours">
                 <tbody>
                   <tr>
@@ -1418,20 +1488,18 @@
                   </tr>
                 </tbody>
               </table>
-              <div style="display:flex; align-items:flex-start; gap:20px; flex-wrap:wrap;">
-                <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-                  <ul class="contact-list" aria-label="Restaurant contact details">
-                                  <li class="contact-list__item">
-                                    <span class="contact-list__icon" aria-hidden="true">☎</span>
-                                    <span><a href="tel:+16365877888">(636) 587-7888</a></span>
-                                  </li>
-                                </ul>
-                  <div class="contact-actions">
-                                  <a class="button button--primary" href="tel:+16365877888"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
-                                </div>
+              <ul class="contact-list" aria-label="Restaurant contact details">
+                <li class="contact-list__item">
+                  <span class="contact-list__icon" aria-hidden="true">☎</span>
+                  <span><a href="tel:+16365877888">(636) 587-7888</a></span>
+                </li>
+              </ul>
+              <div style="display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+                <div class="contact-actions" style="flex:1; min-width:180px;">
+                  <a class="button button--primary" href="tel:+16365877888"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
                 </div>
                 <div class="qr-block">
-                  <img id="qr-vcard" class="qr-block__img" alt="QR code to save our contact">
+                  <img id="qr-vcard" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjoAAAI6AQAAAAAGM99tAAAEQUlEQVR4nO2aUY7cQAhEkeYAPpKv7iP5ACuxa6iCtidKIiUfjFT94fV46Lc/BorqMf8/6zCBBBJIIIEEEkgggQQS6A4yrBfvtp9nu38ZLwjpjbaf3LQLJNBYUHzw83U9uWgbtsczq4VvY/sV3HsFEmgm6OR3RzAi6gTy5/a6EBkfI8QiqQQS6ANAzA7sXHLi2pTr2JorkECfBLpkzU/89RXVCzPG8yKQQJ8B8v7uUi8B4vagoSu4O5LlD/pIIIEmgLCuF/782ws3CSTQWFCvVDQQLoBD4JTeqWRZlkACTQRlUd9r55Gv/o12MCWYE9faftVFBBJoCqjVeN6lHX4ilNrmtYj4mFEZLJBAY0FeKVL2IfwVSBjKecr00kC5BBJoIigKOZ6kv0L7ELnzxULfyWKcUQUSaCwo1ct+lr+y4XGmzSJwqNpht5R0F0igiSAq745/RLHuw1dkihxvyl8ggSaBmCcRYIaivogZq7jLZMmP1R8EEmgqKNKhxQwOM5kJrPb9sxOz/ofPXBNIoEGgnb4J676TtnkNoKXaM09qUBVIoLmgPMq57qnQcWbpHECvnIBMZ4qQK5BAQ0GI4rDZ7/+6fStFc75K3T/1kUACTQLR4eZBfC6q9k4gKyNxsWUEEmgsqH9xwtmzj3e+GE8lfyXN8iuUR/EXSKBBoFXCuJcQh7bJXpB3kSIGWdM0gQQaCeLEGYuaJV3vE89uQymD93d9JJBAk0DlA+KF39bsaF1OX7GC32SNQAJNAqH4U7i03YKxs+S8tZg5qz8IJNBUEISLO4ZN2C1V7TmUsiG0BhJIoMkgqhdLQ2U992mp0zMqVXurHIEEmgkK1xtIihmMnWwIXpNpZgzdl3uKCCTQJNBa1Gl4L5d2wkvWkMYlkEAjQZ4HPS1S1ikUeWJmnTYphKI/7AIJNBdURf1YlMqLUdv9I5Htvggk0EiQ5aK2oX1oqd9Z951NgjsEEmg4aHEJj55Cq9A//BX0AjYEgQQaC0ImtL/SoeWEx6Yo+Qe3c0YVSKCpoFWS02nJgPJXyjSk8sG/FkiguSDoGMf7jxHzxCgKhU7Bjg5A5SOQQHNBzVhkTcWv1b6tlRBCb7kmkECjQBUAQyUu9lri3xgn2sXNPhRIoFGgh0HYoR7C5eBkytaATmG2eI0CCTQRZGt550fuhPsCwY5OUSPrLpBAU0G5HR5i7QxaeOLWIHYArHeHXSCB5oB6ZSi0urMDtI7ZeAK0ewl7gQSaCuoXHrKGfuHC2PMQn4x+5gIJNBYUr7kvJZ9IdAXDqb0Z9E5/e08RgQSaBaKY6RTJybQWvPOK6yWQQB8Aup3xMMod/eHmKxrbgEACfQIoKvuJ2TM2LTNqeuePtBFIoLmg+HPCMoE4vx/+BMM5j2Z/8N8IdoEEGgDCuhX1SAJEmTXNlt+eMFgggUaC/n0JJJBAAgkkkEACCSSQQA36BilnEETfNFXqAAAAAElFTkSuQmCC" alt="QR code to save our contact">
                   <span class="qr-block__label">📱 Scan to Save Contact</span>
                 </div>
               </div>
@@ -1525,9 +1593,9 @@
 <!-- DEMO ONLY: Theme switcher — remove before client handoff -->
 <div class="theme-switcher" role="group" aria-label="Choose color theme">
   <span class="theme-switcher__label">Choose Your Color</span>
-  <button class="theme-btn active" data-theme="crimson-heritage" title="Crimson Heritage"></button>
+  <button class="theme-btn" data-theme="crimson-heritage" title="Crimson Heritage"></button>
   <button class="theme-btn" data-theme="midnight-luxe" title="Midnight Luxe"></button>
-  <button class="theme-btn" data-theme="mocha-warmth" title="Mocha Warmth"></button>
+  <button class="theme-btn active" data-theme="mocha-warmth" title="Mocha Warmth"></button>
   <button class="theme-btn" data-theme="forest-calm" title="Forest Calm"></button>
   <button class="theme-btn" data-theme="slate-modern" title="Slate Modern"></button>
 </div>
@@ -1574,24 +1642,74 @@
         });
       });
     })();
-      (function () {
-      var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
-      s.onload = function () {
-        function makeQR(id, data) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          try {
-            var qr = qrcode(0, "M");
-            qr.addData(data);
-            qr.make();
-            el.src = qr.createDataURL(4, 0);
-          } catch (e) { el.style.display = "none"; }
-        }
-        makeQR("qr-vcard", "BEGIN:VCARD\nVERSION:3.0\nFN:China King — Fresh Chinese Cuisine in Eureka, MO\nTEL;TYPE=WORK,VOICE:+16365877888\nURL:https://myzhz001.github.io/china-king-eureka/\nEND:VCARD");
-      };
-      document.body.appendChild(s);
-    })();
   </script>
+<script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "Closed"}, {"raw": "10:30 AM – 8:30 PM", "open": 630, "close": 1230}, {"raw": "10:30 AM – 8:30 PM", "open": 630, "close": 1230}, {"raw": "10:30 AM – 8:30 PM", "open": 630, "close": 1230}, {"raw": "10:30 AM – 9:00 PM", "open": 630, "close": 1260}, {"raw": "10:30 AM – 9:00 PM", "open": 630, "close": 1260}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
+<script id="open-status">
+/* open_status.js — injected by scripts/enhance_html.py together with
+   a JSON data block (element id: open-status-data).
+
+   Replaces the build-time "Open Now" text and "Today: …" hours with values computed
+   when the page is viewed, in the shop's own time zone. If today's hours are not in
+   the data, the status element is removed: the page then makes no claim. */
+(function () {
+  var holder = document.getElementById("open-status-data");
+  if (!holder) return;
+  var cfg;
+  try { cfg = JSON.parse(holder.textContent); } catch (e) { cfg = null; }
+  var statusEls = document.querySelectorAll("[data-open-status]");
+  var todayEls = document.querySelectorAll("[data-today-hours]");
+
+  function removeStatus() {
+    statusEls.forEach(function (el) { el.remove(); });
+  }
+
+  var parts = null;
+  try {
+    if (cfg) {
+      parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: cfg.tz, weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+    }
+  } catch (e) { parts = null; }
+  if (!cfg || !parts) { removeStatus(); return; }
+
+  var get = function (type) {
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+    return "";
+  };
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var dayIndex = names.indexOf(get("weekday"));
+  var minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+  if (dayIndex < 0 || isNaN(minutes)) { removeStatus(); return; }
+
+  var today = cfg.days[dayIndex];
+  var yesterday = cfg.days[(dayIndex + 6) % 7];
+  if (!today) { removeStatus(); return; }
+
+  todayEls.forEach(function (el) { el.textContent = today.raw; });
+
+  function spansMidnight(day) { return day && day.open != null && day.close < day.open; }
+  var open = false;
+  if (today.open != null) {
+    open = spansMidnight(today) ? minutes >= today.open : (minutes >= today.open && minutes < today.close);
+  }
+  if (!open && spansMidnight(yesterday)) open = minutes < yesterday.close;
+
+  var text = open ? cfg.text.open : cfg.text.closed;
+  statusEls.forEach(function (el) {
+    el.classList.remove("status--open", "status--closed");
+    el.classList.add(open ? "status--open" : "status--closed");
+    el.textContent = "";
+    Object.keys(text).forEach(function (lang) {
+      // only languages this page can switch to; others would show next to the English
+      if (lang !== "en" && !document.querySelector('.lang-btn[data-lang="' + lang + '"]')) return;
+      var span = document.createElement("span");
+      span.className = "lang-" + lang;
+      span.textContent = text[lang];
+      el.appendChild(span);
+    });
+  });
+})();
+</script>
 </body>
 </html>

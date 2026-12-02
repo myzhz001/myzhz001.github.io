@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-theme="midnight-luxe">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
   <meta property="og:description" content="Des Peres Tailoring & Alterations — 4.5★ tailoring & shoe repair in Des Peres, MO. Decades of experience serving West County. Drop off today. Call (314) 327-2049.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/des-peres-tailoring-alterations/">
-  <meta property="og:image" content="../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/og.jpg">
+  <meta property="og:image" content="../photos/service-hero-002.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -55,18 +55,19 @@
 
     /* ── Theme switcher UI ── */
     .theme-switcher {
-      position: fixed; right: 18px; bottom: 100px; z-index: 8888;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      background: #fff; border-radius: 999px; padding: 10px 8px;
+      position: fixed; right: 16px; top: 78px; z-index: 8888;
+      display: flex; flex-direction: row; align-items: center; gap: 8px;
+      background: #fff; border-radius: 999px; padding: 8px 14px;
       box-shadow: 0 4px 24px rgba(0,0,0,0.18); border: 1px solid rgba(0,0,0,0.08);
     }
     .theme-switcher__label {
       font-size: 10px; font-weight: 700; color: #888; letter-spacing: 0.08em;
-      text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); margin-bottom: 4px;
+      text-transform: uppercase; white-space: nowrap; margin-right: 2px;
     }
     .theme-btn {
-      width: 44px; min-height: 44px; border-radius: 999px; border: 2px solid transparent;
+      width: 26px; height: 26px; border-radius: 999px; border: 2px solid transparent;
       cursor: pointer; transition: transform 160ms ease, border-color 160ms ease; padding: 0;
+      flex: 0 0 auto;
     }
     .theme-btn:hover { transform: scale(1.18); }
     .theme-btn.active { border-color: #333; transform: scale(1.12); }
@@ -75,7 +76,7 @@
     .theme-btn[data-theme="mocha-warmth"]     { background: #6B3F2A; }
     .theme-btn[data-theme="forest-calm"]      { background: #1E4D35; }
     .theme-btn[data-theme="slate-modern"]     { background: #2D3142; }
-    @media (max-width: 767px) { .theme-switcher { bottom: 104px; right: 12px; } }
+    @media (max-width: 767px) { .theme-switcher { top: 78px; right: 12px; gap: 6px; padding: 7px 12px; } }
 
     /* ── Language switcher ── */
     .lang-zh, .lang-es, .lang-vi { display: none; }
@@ -181,9 +182,10 @@
 
     /* ── Hero ── */
     .hero {
-      position: relative; min-height: calc(100vh - 70px); display: grid;
+      position: relative; min-height: 520px; display: grid;
       align-items: center; overflow: hidden; color: #fff;
-      background-image: url(../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/hero.jpg);
+      background-image: url(../photos/service-hero-002.jpg);
+      background-image: image-set(url("../photos/service-hero-002-1344.webp") type("image/webp"), url("../photos/service-hero-002.jpg") type("image/jpeg"));
       background-position: center; background-size: cover; background-repeat: no-repeat;
     }
     .hero::before {
@@ -204,7 +206,7 @@
     .hero__kicker::before { content: ""; width: 38px; height: 2px; background: var(--color-accent); }
     .hero__title {
       max-width: 11ch; margin: 0; font-family: var(--font-heading);
-      font-size: clamp(48px, 15vw, 92px); font-weight: 700; line-height: 0.96; text-wrap: balance;
+      font-size: clamp(36px, 4.5vw, 58px); font-weight: 700; line-height: 0.96; text-wrap: balance;
     }
     .hero__tagline {
       max-width: 620px; margin: 22px 0 0; color: rgba(255,255,255,0.92);
@@ -365,7 +367,7 @@
     .hours-table th { width: 42%; color: rgba(44,44,44,0.72); font-weight: 700; }
     .hours-table td { color: var(--color-text); font-weight: 600; text-align: right; }
     .contact-list { display: grid; gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; }
-    .contact-list__item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+    .contact-list__item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center; }
     .contact-list__icon {
       display: inline-grid; width: 32px; height: 32px; place-items: center;
       border-radius: 999px; background: rgba(45,106,79,0.1); font-size: 16px;
@@ -375,6 +377,13 @@
     .map-wrap { position: relative; overflow: hidden; min-height: 330px; border-radius: 10px; background: var(--color-section-alt); }
     .map-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .map-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 18px; }
+    .contact-address { font-size: 15px; color: var(--color-text); margin: 0 0 14px; }
+
+    /* ── QR Codes ── */
+    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; margin-top: 24px; }
+    .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
+    .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
 
     /* ── Footer ── */
     .site-footer { padding: 30px 0; color: rgba(255,255,255,0.82); background: #2a1111; font-size: 15px; }
@@ -414,10 +423,10 @@
       .container { width: min(100% - 56px, var(--container)); }
       .section { padding: 90px 0; }
       .section-header { margin-bottom: 46px; }
-      .section__title { font-size: clamp(42px, 5vw, 58px); }
+      .section__title { font-size: clamp(28px, 3.2vw, 36px); }
       .site-nav__actions { display: flex; }
-      .hero { min-height: calc(92vh - 70px); }
-      .hero__content { padding: 112px 0 116px; }
+      .hero { min-height: 520px; }
+      .hero__content { padding: 56px 0 60px; }
       .hero__ctas { flex-direction: row; align-items: center; }
       .hero__ctas .button { width: auto; }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -441,6 +450,69 @@
     }
   </style>
   
+<style id="hero-responsive">@media (max-width: 800px) { .hero { background-image: image-set(url("../photos/service-hero-002-800.webp") type("image/webp"), url("../photos/service-hero-002.jpg") type("image/jpeg")); } }</style>
+<link rel="preload" as="image" type="image/webp" href="../photos/service-hero-002-800.webp" media="(max-width: 800px)">
+<link rel="preload" as="image" type="image/webp" href="../photos/service-hero-002-1344.webp" media="(min-width: 801px)">
+<style id="modern-shared">
+/* modern.css — shared layer injected into every built page by scripts/enhance_html.py.
+   Additive only: low-specificity (:where) rules that no template rule depends on.
+   Template-specific layout stays in the template. */
+
+/* Anchor targets clear the sticky header. */
+:where(section[id], [id="contact"]) { scroll-margin-top: 72px; }
+
+/* Card polish on devices that hover; no motion when the visitor asks for none. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.service-card, .menu-card) {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  :where(.service-card, .menu-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* The colour picker is a sales aid for the first screen. Fixed, it covered headings on
+   every later screen; anchored to the page it scrolls away with the hero. */
+.theme-switcher { position: absolute; }
+
+/* Full-bleed card photo: the global `img { max-width: 100% }` capped the image at the
+   card's content width, leaving a strip of white on the right. */
+.menu-card__image { max-width: none; }
+
+/* Phone header: the business name must not be cut to "Golden …". */
+@media (max-width: 480px) {
+  .lang-btn { padding-inline: 8px; font-size: 0.72rem; }
+  .site-nav__name { font-size: clamp(1rem, 4.6vw, 1.25rem); }
+  /* a long name wraps to two lines instead of ending in "…" */
+  .site-nav__name { white-space: normal; line-height: 1.12; display: -webkit-box;
+                    -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+
+/* Sticky call bar: drawn icons instead of emoji (emoji render differently on every phone). */
+.mobile-call-bar__icon {
+  font-size: 0; line-height: 0; flex: none;
+  width: 22px; height: 22px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.mobile-call-bar__phone .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z'/%3E%3C/svg%3E");
+}
+.mobile-call-bar__directions .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+
+/* Computed opening status (scripts/enhance_html.py + open_status.js). */
+.status--closed { opacity: 0.85; }
+
+/* Salon, service and contractor pages hid the whole right-hand header group on phones,
+   language buttons included, so a phone visitor could not switch language. Show the
+   buttons; the phone number and call button stay hidden there (the sticky bar has them). */
+@media (max-width: 767px) {
+  .site-nav__actions { display: flex; }
+  .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
+}
+</style>
 </head>
 <body>
   <div class="site-shell">
@@ -453,10 +525,10 @@
         </a>
         <div class="site-nav__actions" aria-label="Quick actions">
           <div class="lang-switcher" role="group" aria-label="Language / 语言 / Idioma / Tiếng Việt">
-            <button class="lang-btn active" data-lang="en" title="English">🇺🇸 EN</button>
-            <button class="lang-btn" data-lang="zh" title="中文">🇨🇳 中文</button>
-            <button class="lang-btn" data-lang="es" title="Español">🇲🇽 ES</button>
-            <button class="lang-btn vi-slot" data-lang="vi" title="Tiếng Việt">🇻🇳 VI</button>
+            <button class="lang-btn active" data-lang="en" title="English">EN</button>
+            <button class="lang-btn" data-lang="zh" title="中文">中文</button>
+            <button class="lang-btn" data-lang="es" title="Español">ES</button>
+            <button class="lang-btn vi-slot" data-lang="vi" title="Tiếng Việt">VI</button>
           </div>
           <a class="site-nav__phone" href="tel:+13143272049">(314) 327-2049</a>
           <a class="button button--primary" href="tel:+13143272049">Drop Off Today</a>
@@ -478,7 +550,7 @@
           <div class="hero__badges" aria-label="Business highlights">
             <span class="pill">📍 Des Peres</span>
             <span class="pill">✂️ Trusted Tailors & Shoe Repair on Manchester Road</span>
-            <span class="pill status--open">Mon–Wed, Fri 10AM–4PM · Sat 10AM–3PM (Thu Closed)</span>
+            <span class="pill status--open" data-open-status>Mon–Wed, Fri 10AM–4PM · Sat 10AM–3PM (Thu Closed)</span>
             <span class="pill">⭐ 4.5 Stars · 10 Reviews</span>
             <span class="pill">
               <span class="lang-en">Walk-ins Welcome</span>
@@ -532,7 +604,7 @@
           </div>
           <div class="services-grid">
             <article class="service-card">
-              <img class="service-card__image" src="../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/service_item_1.jpg" alt="Clothing Alterations" loading="lazy">
+              <img class="service-card__image" src="../photos/service-svc-clothing-alterations-001.jpg" alt="Clothing Alterations" loading="lazy" decoding="async" srcset="../photos/service-svc-clothing-alterations-001-480.webp 480w, ../photos/service-svc-clothing-alterations-001-800.webp 800w, ../photos/service-svc-clothing-alterations-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="service-card__badge">⭐ Most Popular</span>
               <div class="service-card__body">
                 <span class="service-card__icon" aria-hidden="true">👗</span>
@@ -553,7 +625,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/service_item_2.jpg" alt="Bridal & Formal Wear" loading="lazy">
+              <img class="service-card__image" src="../photos/service-svc-suit-jacket-tailoring-001.jpg" alt="Bridal & Formal Wear" loading="lazy" decoding="async" srcset="../photos/service-svc-suit-jacket-tailoring-001-480.webp 480w, ../photos/service-svc-suit-jacket-tailoring-001-800.webp 800w, ../photos/service-svc-suit-jacket-tailoring-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <span class="service-card__icon" aria-hidden="true">💍</span>
                 <h3 class="service-card__title">
@@ -573,7 +645,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/service_item_3.jpg" alt="Suit & Jacket Tailoring" loading="lazy">
+              <img class="service-card__image" src="../photos/service-svc-bridal-formal-wear-001.jpg" alt="Suit & Jacket Tailoring" loading="lazy" decoding="async" srcset="../photos/service-svc-bridal-formal-wear-001-480.webp 480w, ../photos/service-svc-bridal-formal-wear-001-800.webp 800w, ../photos/service-svc-bridal-formal-wear-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <span class="service-card__icon" aria-hidden="true">👔</span>
                 <h3 class="service-card__title">
@@ -593,7 +665,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../assets/photos/service/saint_louis_mo/des-peres-tailoring-alterations/service_item_4.jpg" alt="Shoe Repair" loading="lazy">
+              <img class="service-card__image" src="../photos/service-svc-shoe-repair-001.jpg" alt="Shoe Repair" loading="lazy" decoding="async" srcset="../photos/service-svc-shoe-repair-001-480.webp 480w, ../photos/service-svc-shoe-repair-001-800.webp 800w, ../photos/service-svc-shoe-repair-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <span class="service-card__icon" aria-hidden="true">👞</span>
                 <h3 class="service-card__title">
@@ -691,8 +763,8 @@
             <p class="section__intro">Precise alterations, careful shoe repair, and a sweet couple who genuinely cares about every garment.</p>
           </div>
           <div class="reviews-summary">
-            <span class="reviews-summary__rating">4.5</span>
-            <div class="reviews-summary__stars-wrap" style="--rating: 4.5" aria-label="4.5 out of 5 stars">
+            <span class="reviews-summary__rating">4.6</span>
+            <div class="reviews-summary__stars-wrap" style="--rating: 4.6" aria-label="4.6 out of 5 stars">
               <span aria-hidden="true">★★★★★</span>
               <span class="reviews-summary__stars-fill" aria-hidden="true">★★★★★</span>
             </div>
@@ -731,7 +803,13 @@
             </article>
           </div>
           <div class="reviews-footer">
-            <a class="link-arrow" href="https://www.google.com/maps/search/Des+Peres+Tailoring+Alterations+12088+Manchester+Rd+Saint+Louis+MO/" target="_blank" rel="noopener">Read all 10 reviews on Yahoo Local</a>
+            <div class="qr-row">
+              <a class="link-arrow" href="https://www.google.com/maps/search/Des+Peres+Tailoring+Alterations+12088+Manchester+Rd+Saint+Louis+MO/" target="_blank" rel="noopener">Read all 10 reviews on Yahoo Local</a>
+              <div class="qr-block">
+                <img id="qr-review" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAADHklEQVR4nO3aQZKjMAyFYVdxgByJq3MkDkCVJ0h6thLSM4OdRS9+L+gG/Kk3KtsSXerM2AocDofD4XA4/DfxEmPR48fz2bo/n6z10Au73TV1hcMnud3UfTnlcT47L89bexGB9iWmdAGHz3BNsN9SjK0sCu7zlmo5DId/kcc7Je05LIYtn3oGh3+X2yzblp+ZG7Meytd/Jy0c/t/cfjg/UoHi2/JmmasYScDhEzyG0vIvF02Fwyd5zlKveYsfC2O93HW7vs6Gw8e5ktGWxTgCxqKpLLUCJc2Dw6e5J2itcTmHT9XZsGdznCHh8EkeK2IcC+NSovCI/nJV8LVqwOHjvPf3YlZpR8DWbuknwl6vwOHj3NZB35tr6754SO+0lPfGMxz+BV79MNgvpbWbc762scLhk/wc6Rtt3JZWIL9u30Uv4PBxnvrL8d0seCSox20rZzsbwuHjXCviIlmrorUvuL0Z83l/h8Pv8Sg3qlbJTSui2i3xVS16Lu+NFzh8lKvSzVlqCRqB2ippf+GStHD4Tb71vVkjsrYoZMz/uL/D4fe5Z+Tqe/PR6hDbjNvw4Icvn4oGh49zPe4fOaIY6Vv1GdKjPY5L3wYOv8/3Ja2N/Zly01AkbVpS4fAJ7mmp1spbbZICObokLRx+n6f61s98WiWjv+fdlx8/qMHhAzxS8NGOe16b6BJT4rz4sckMh9/nqefSipHeaUkxJCscPserF74qRtLUdEpsb7dL3wYOH+GvTeaaNujSvqodvkrabu4KDh/nxUZ0X2KoBOmb9nUeHD7BfW9u/49XlJal1yGdl2sxAoeP8PNpauMpN0sLuXr1a/OuSQuHj3GPoe+2eYN+6JuHjVXNQDh8gvdRYm20G31kW9Xz8wKlXeDwCR7ZKJn6y9GRUeauasb4gMMnuKVg7UtgmpBjeL623gwcPsX3klbEWrVA9hi5BN7fGy9w+Jd41BxKUJsX+fpDMQKHT3CvPrRKqvCtqo1TNsPh49x+2GPfpfsWvOiFJ219fQuHD/MYKjyqHwFVkZzD8jVeXJIWDr/PRwccDofD4XA4/LfwP22VJXIPzk7yAAAAAElFTkSuQmCC" alt="QR code to leave a review">
+                <span class="qr-block__label">⭐ Scan to Leave a Review</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -763,14 +841,14 @@
                   <span class="lang-es">Horarios y Contacto</span>
                   <span class="lang-vi">Giờ Làm Việc &amp; Liên Hệ</span>
                 </h3>
-                <span class="contact-status status--open">Mon–Wed, Fri 10AM–4PM · Sat 10AM–3PM (Thu Closed)</span>
+                <span class="contact-status status--open" data-open-status>Mon–Wed, Fri 10AM–4PM · Sat 10AM–3PM (Thu Closed)</span>
               </div>
               <p class="today-hours">
                 <span class="lang-en">Today:</span>
                 <span class="lang-zh">今日：</span>
                 <span class="lang-es">Hoy:</span>
                 <span class="lang-vi">Hôm Nay:</span>
-                10:00 AM – 4:00 PM
+                <span data-today-hours>10:00 AM – 4:00 PM</span>
               </p>
               <table class="hours-table" aria-label="Weekly business hours">
                 <tbody>
@@ -788,13 +866,15 @@
                   <span class="contact-list__icon" aria-hidden="true">☎</span>
                   <span><a href="tel:+13143272049">(314) 327-2049</a></span>
                 </li>
-                <li class="contact-list__item">
-                  <span class="contact-list__icon" aria-hidden="true">⌖</span>
-                  <span>12088 Manchester Rd, Saint Louis, MO 63131</span>
-                </li>
               </ul>
-              <div class="contact-actions">
-                <a class="button button--primary" href="tel:+13143272049">📞 Drop Off Today</a>
+              <div style="display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+                <div class="contact-actions" style="flex:1; min-width:180px;">
+                  <a class="button button--primary" href="tel:+13143272049">📞 Drop Off Today</a>
+                </div>
+                <div class="qr-block">
+                  <img id="qr-vcard" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmIAAAJiAQAAAABMLZNLAAAEqElEQVR4nO2awa3cMAxECWwBLsmtuyQXYEDJkjMktfsT5JCLhNFB37akp38ZkEOujf84LhNNNNFEE0000UQTTTTRtqMZxuv3l+P94a4ns/YUC8bp/S3GKZpoe9D8xbdiPAG3873fJzuw5JsdUSdEE20bWhyCnvwkD0FFsTqSex1P0HCraKLtScsQcrrG4nhXVoBO0UTbl1YpFhKrPlo+lpNoou1FG6OtgfGRYkVYMZuu/nv+Jppoy9EwGDj+feJJ0UTbg9ZHUwz9RSnrqpNHCjKHaKItT3OTAcPtT8fIutOknXTiEWXCjosm2j40VwyeDh46755TcfWxpid/tUSKJtr6NLxMx7NB54nVqA5GFKmouP6fiCba6jTYCDYq4MmPQdBNrrmybmPuVcZcNNE2oY3Hyly3TMplg0ZF3xKZWdz6Q4VWNNEWpbW2XOqpqrbTBFCr6daraKKtTxvjYeo0K6vlWa2R92LzYjw/RBnRRFuXZi1SZJ/6ym9Rq41y1WNVwqKyOEQTbXnatIaYQQH1oNPcx8iaro9TNNG2oLmrKNkwrJhhwR/p0xscN4xPLyOaaKvSIsV6HxqRYh2lovQc6botbz2reiWaaFvQIolqFoSuArmXN+hCXk/Ton8ZyMdEE20H2uQ5LHMq/2aMPAkys5QcLbpoou1CszzuOsmwEq47uxWIKA/tRgUi0UTbg/YeoSd4cmsVKENxFrobVa4KGX5FGdFEW5fm2okexbfdwLfSk4eZI11Kg4sm2uq0QS/Rdx15MgREz5Fq48KXTkUTbVVaVZaqIOVqYwWKcIQf/AtcEE20fWhnhZUAsT6V/iLiSF0dseUPFVrRRFuVRhsxRosZSLFKWXNxNiWXk2iibUHLjMsNd2iHyqqFkcbcuX1BNNF2oLWTGTia/87VMutUFsq5oom2C+30P3dHohDLIpVzIbSDoQaJmtkUZUQTbV3a1J7gQNU27Uarxj6Ao5v3XeMSTbRVaVf25rqAHjby4sKecfHWyaeLJtoONIPrrhpTT6wmJ27zXe+zpIgm2uq05rCnTKrugsb4w7/GrTqWaKJtQGNHDipyod3sR5xExjVGLpDfyhJNtFVpwXApVeDwKQ7d8BwMRIhGKFIRIJpoG9CqAXGyAlWJVVVtcejIWu1AwTaGaKJtQJsOYQMrVS38xJbWqoMWP5Qlmmjr0qzriS0LixG12r46KDTvapTkRBNteRoUA2RLtuppcAsY8WQ/5m+iibYubTB/Kp2MyrMoIORZk23HhaKJtgctnIaVgJhYRUSx1ygVQVRjpNDwKppo69NGNrCBTI35az5FxpX+m5s5RBNtfRo2TPsv6inGyVvJzRvaqmiirU/DYPR4QW0Xt7ZuRZ94QjTR9qBRH9mySKHF1qrLTnYcUzgX0UTbgnb6n9xqTMB8+kBWV6MWRBNtG9oNsYxMtgDKjMsy2SpR4dU+fL1oom1Ao8a4AU/lSNKYx+89RipQNNH2osFukMtv7FaMJqpMwAIpmmh70Aa2xmv+rAPK8kZFmpEUVS/YiibaHjSM7ioIRwfDqgwVUmIqhltFE20L2n8aookmmmiiiSaaaKKJJtpWtF+CTHgIUgWOmwAAAABJRU5ErkJggg==" alt="QR code to save our contact">
+                  <span class="qr-block__label">📱 Scan to Save Contact</span>
+                </div>
               </div>
             </article>
             <article class="contact-card">
@@ -806,6 +886,7 @@
                   <span class="lang-vi">Bản Đồ &amp; Chỉ Đường</span>
                 </h3>
               </div>
+              <p class="contact-address">📍 12088 Manchester Rd, Saint Louis, MO 63131</p>
               <div class="map-wrap">
                 <iframe
                   src="https://maps.google.com/maps?q=12088+Manchester+Rd+Saint+Louis+MO+63131&output=embed&z=15"
@@ -835,9 +916,9 @@
 
   <!-- Theme switcher -->
   <div class="theme-switcher" role="group" aria-label="Choose color theme">
-    <span class="theme-switcher__label">Theme</span>
-    <button class="theme-btn active" data-theme="crimson-heritage" title="Crimson Heritage"></button>
-    <button class="theme-btn" data-theme="midnight-luxe" title="Midnight Luxe"></button>
+    <span class="theme-switcher__label">Choose Your Color</span>
+    <button class="theme-btn" data-theme="crimson-heritage" title="Crimson Heritage"></button>
+    <button class="theme-btn active" data-theme="midnight-luxe" title="Midnight Luxe"></button>
     <button class="theme-btn" data-theme="mocha-warmth" title="Mocha Warmth"></button>
     <button class="theme-btn" data-theme="forest-calm" title="Forest Calm"></button>
     <button class="theme-btn" data-theme="slate-modern" title="Slate Modern"></button>
@@ -908,5 +989,73 @@
       });
     })();
   </script>
+<script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "Closed"}, {"raw": "10:00 AM – 4:00 PM", "open": 600, "close": 960}, {"raw": "10:00 AM – 4:00 PM", "open": 600, "close": 960}, {"raw": "10:00 AM – 4:00 PM", "open": 600, "close": 960}, {"raw": "Closed"}, {"raw": "10:00 AM – 4:00 PM", "open": 600, "close": 960}, {"raw": "10:00 AM – 3:00 PM", "open": 600, "close": 900}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
+<script id="open-status">
+/* open_status.js — injected by scripts/enhance_html.py together with
+   a JSON data block (element id: open-status-data).
+
+   Replaces the build-time "Open Now" text and "Today: …" hours with values computed
+   when the page is viewed, in the shop's own time zone. If today's hours are not in
+   the data, the status element is removed: the page then makes no claim. */
+(function () {
+  var holder = document.getElementById("open-status-data");
+  if (!holder) return;
+  var cfg;
+  try { cfg = JSON.parse(holder.textContent); } catch (e) { cfg = null; }
+  var statusEls = document.querySelectorAll("[data-open-status]");
+  var todayEls = document.querySelectorAll("[data-today-hours]");
+
+  function removeStatus() {
+    statusEls.forEach(function (el) { el.remove(); });
+  }
+
+  var parts = null;
+  try {
+    if (cfg) {
+      parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: cfg.tz, weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+    }
+  } catch (e) { parts = null; }
+  if (!cfg || !parts) { removeStatus(); return; }
+
+  var get = function (type) {
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+    return "";
+  };
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var dayIndex = names.indexOf(get("weekday"));
+  var minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+  if (dayIndex < 0 || isNaN(minutes)) { removeStatus(); return; }
+
+  var today = cfg.days[dayIndex];
+  var yesterday = cfg.days[(dayIndex + 6) % 7];
+  if (!today) { removeStatus(); return; }
+
+  todayEls.forEach(function (el) { el.textContent = today.raw; });
+
+  function spansMidnight(day) { return day && day.open != null && day.close < day.open; }
+  var open = false;
+  if (today.open != null) {
+    open = spansMidnight(today) ? minutes >= today.open : (minutes >= today.open && minutes < today.close);
+  }
+  if (!open && spansMidnight(yesterday)) open = minutes < yesterday.close;
+
+  var text = open ? cfg.text.open : cfg.text.closed;
+  statusEls.forEach(function (el) {
+    el.classList.remove("status--open", "status--closed");
+    el.classList.add(open ? "status--open" : "status--closed");
+    el.textContent = "";
+    Object.keys(text).forEach(function (lang) {
+      // only languages this page can switch to; others would show next to the English
+      if (lang !== "en" && !document.querySelector('.lang-btn[data-lang="' + lang + '"]')) return;
+      var span = document.createElement("span");
+      span.className = "lang-" + lang;
+      span.textContent = text[lang];
+      el.appendChild(span);
+    });
+  });
+})();
+</script>
 </body>
 </html>
