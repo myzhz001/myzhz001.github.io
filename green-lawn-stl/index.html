@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-recipe="trade-cinematic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="West County's trusted lawn care crew. Mowing, mulching, spring & fall cleanups, shrub trimming. Free quotes — call today.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/green-lawn-stl/">
-  <meta property="og:image" content="assets/lawn-hero-v1.jpg">
+  <meta property="og:image" content="../photos/lawn-hero-001.jpg">
   <link rel="canonical" href="https://myzhz001.github.io/green-lawn-stl/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,7 +195,8 @@
     .hero {
       position: relative; min-height: 320px; display: grid;
       align-items: center; overflow: hidden; color: #fff;
-      background-image: url(assets/lawn-hero-v1.jpg);
+      background-image: url(../photos/lawn-hero-001.jpg);
+      background-image: image-set(url("../photos/lawn-hero-001-1344.webp") type("image/webp"), url("../photos/lawn-hero-001.jpg") type("image/jpeg"));
       background-position: center; background-size: cover; background-repeat: no-repeat;
     }
     .hero::before {
@@ -406,7 +407,7 @@
     .map-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin-top: 18px; }
 
     /* ── QR Codes ── */
-    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; margin-top: 24px; }
+    .qr-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; margin-top: 24px; }
     .qr-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .qr-block__img { width: 120px; height: 120px; border: 3px solid var(--color-primary); border-radius: 10px; padding: 5px; background: #fff; display: block; }
     .qr-block__label { font-size: 12px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
@@ -485,8 +486,204 @@
     [data-lang="zh"] .signature-card blockquote { font-family: var(--font-body); font-style: normal; }
   </style>
 
+<style id="hero-responsive">@media (max-width: 800px) { .hero { background-image: image-set(url("../photos/lawn-hero-001-800.webp") type("image/webp"), url("../photos/lawn-hero-001.jpg") type("image/jpeg")); } }</style>
+<link rel="preload" as="image" type="image/webp" href="../photos/lawn-hero-001-800.webp" media="(max-width: 800px)">
+<link rel="preload" as="image" type="image/webp" href="../photos/lawn-hero-001-1344.webp" media="(min-width: 801px)">
+<style id="modern-shared">
+/* modern.css — shared layer injected into every built page by scripts/enhance_html.py.
+   Additive only: low-specificity (:where) rules that no template rule depends on.
+   Template-specific layout stays in the template. */
+
+/* Anchor targets clear the sticky header. */
+:where(section[id], [id="contact"]) { scroll-margin-top: 72px; }
+
+/* Card polish on devices that hover; no motion when the visitor asks for none. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.service-card, .menu-card) {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  :where(.service-card, .menu-card):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* The colour picker is a sales aid for the first screen. Fixed, it covered headings on
+   every later screen; anchored to the page it scrolls away with the hero. */
+.theme-switcher { position: absolute; }
+
+/* Full-bleed card photo: the global `img { max-width: 100% }` capped the image at the
+   card's content width, leaving a strip of white on the right. */
+.menu-card__image { max-width: none; }
+
+/* Phone header: the business name must not be cut to "Golden …". */
+@media (max-width: 480px) {
+  .lang-btn { padding-inline: 8px; font-size: 0.72rem; }
+  .site-nav__name { font-size: clamp(1rem, 4.6vw, 1.25rem); }
+  /* a long name wraps to two lines instead of ending in "…" */
+  .site-nav__name { white-space: normal; line-height: 1.12; display: -webkit-box;
+                    -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}
+
+/* Sticky call bar: drawn icons instead of emoji (emoji render differently on every phone). */
+.mobile-call-bar__icon {
+  font-size: 0; line-height: 0; flex: none;
+  width: 22px; height: 22px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.mobile-call-bar__phone .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z'/%3E%3C/svg%3E");
+}
+.mobile-call-bar__directions .mobile-call-bar__icon {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+}
+
+/* Computed opening status (scripts/enhance_html.py + open_status.js). */
+.status--closed { opacity: 0.85; }
+
+/* Salon, service and contractor pages hid the whole right-hand header group on phones,
+   language buttons included, so a phone visitor could not switch language. Show the
+   buttons; the phone number and call button stay hidden there (the sticky bar has them). */
+@media (max-width: 767px) {
+  .site-nav__actions { display: flex; }
+  .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
+}
+
+/* Fictional demo sites (scripts/enhance_html.py adds the element). Fixed height so the
+   sticky header can sit directly under it instead of behind it. */
+.sample-banner {
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box; height: 34px;
+  display: flex; align-items: center; justify-content: center; padding: 0 12px;
+  background: #111; color: #fff; text-align: center;
+  font: 600 13px/1.25 system-ui, sans-serif; letter-spacing: 0.02em;
+}
+body:has(> .sample-banner) .site-nav { top: 34px; }
+body:has(> .sample-banner) .theme-switcher { top: 112px; }   /* 78px + banner */
+@media (max-width: 600px) {
+  .sample-banner { height: 46px; font-size: 12px; }
+  body:has(> .sample-banner) .site-nav { top: 46px; }
+  body:has(> .sample-banner) .theme-switcher { top: 124px; }
+}
+</style>
+<style id="design-system-shared">
+/* Owned composable design system. Recipes change visual grammar without changing facts. */
+
+:root {
+  --ds-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ds-body: "Avenir Next", Avenir, "Gill Sans", sans-serif;
+  --ds-mono: "SFMono-Regular", Menlo, Monaco, monospace;
+  --ds-radius: 12px;
+  --ds-rule: color-mix(in srgb, currentColor 18%, transparent);
+  --ds-enter: 620ms cubic-bezier(.2,.75,.2,1);
+}
+
+html { max-width: 100%; overflow-x: clip; }
+body, .site-shell { max-width: 100vw; font-family: var(--ds-body); overflow-x: clip; }
+:where(h1, h2, h3, .hero__title, .section__title) {
+  font-family: var(--ds-display);
+  text-wrap: balance;
+}
+:where(p, li, .hero__tagline, .section__intro) { text-wrap: pretty; }
+:where(a, button):focus-visible { outline: 3px solid var(--color-accent, #C9A84C); outline-offset: 4px; }
+:where(.service-card, .menu-card, .review-card, .contact-card) { border-radius: var(--ds-radius); }
+
+/* Recipe: editorial food culture, not a generic restaurant card grid. */
+html[data-recipe="editorial-feast"] {
+  --ds-display: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --ds-radius: 8px;
+}
+html[data-recipe="editorial-feast"] :where(.menu-card, .review-card) {
+  border-top: 3px solid var(--color-accent, #C9A84C);
+  box-shadow: 0 18px 50px rgb(30 22 15 / 8%);
+}
+html[data-recipe="editorial-feast"] .section__eyebrow { letter-spacing: .22em; }
+
+/* Recipe: sharp urban market language. */
+html[data-recipe="market-modern"] {
+  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-radius: 2px;
+}
+html[data-recipe="market-modern"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.035em;
+}
+html[data-recipe="market-modern"] :where(.menu-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: 9px 9px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* Recipes for care businesses: calm, tactile, and specific. */
+html[data-recipe="quiet-luxe"] { --ds-radius: 26px; }
+html[data-recipe="quiet-luxe"] :where(.service-card, .review-card) {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: 0 24px 70px rgb(19 28 45 / 9%);
+}
+html[data-recipe="quiet-luxe"] .hero__content { max-width: 720px; }
+
+html[data-recipe="atelier-soft"] {
+  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-radius: 14px;
+}
+html[data-recipe="atelier-soft"] :where(.service-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: none;
+}
+html[data-recipe="atelier-soft"] .section__eyebrow::before { content: "№ "; font-family: var(--ds-mono); }
+
+/* Trade recipes emphasize evidence and work, not glossy startup styling. */
+html[data-recipe="trade-cinematic"] {
+  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --ds-radius: 4px;
+}
+html[data-recipe="trade-cinematic"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.04em; text-transform: uppercase;
+}
+html[data-recipe="trade-cinematic"] .service-card { border-bottom: 5px solid var(--color-primary); }
+
+html[data-recipe="field-ledger"] { --ds-radius: 0; counter-reset: offering; }
+html[data-recipe="field-ledger"] .service-card { counter-increment: offering; border: 1px solid var(--ds-rule); box-shadow: none; }
+html[data-recipe="field-ledger"] .service-card__body::before {
+  content: "SERVICE 0" counter(offering); display: block; margin-bottom: 12px;
+  font: 700 .72rem/1 var(--ds-body); letter-spacing: .18em; opacity: .64;
+}
+
+/* One coordinated entrance; all motion disappears when the visitor requests it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * { animation: ds-enter var(--ds-enter) both; }
+  .hero__content > :nth-child(2) { animation-delay: 70ms; }
+  .hero__content > :nth-child(3) { animation-delay: 140ms; }
+  .hero__content > :nth-child(4) { animation-delay: 210ms; }
+  @keyframes ds-enter { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Mobile containment fixes the measured 390 px baseline clipping. */
+@media (max-width: 767px) {
+  .container, .site-nav__inner, .hero__content { width: calc(100% - 32px); max-width: calc(100vw - 32px); }
+  .site-nav__inner { gap: 8px; overflow: hidden; }
+  .site-nav__brand { min-width: 0; max-width: calc(100% - 140px); flex: 1 1 auto; gap: 8px; }
+  .site-nav__mark { flex: 0 0 auto; }
+  .site-nav__name { font-size: clamp(.88rem, 4.2vw, 1.08rem); }
+  .site-nav__actions { flex: 0 0 132px; width: 132px; min-width: 0; gap: 4px; }
+  .lang-switcher { display: flex; width: 132px; max-width: 132px; overflow: hidden; scrollbar-width: none; }
+  .lang-switcher::-webkit-scrollbar { display: none; }
+  .lang-btn { flex: 1 1 28px; min-width: 28px; padding-inline: 2px; font-size: .68rem; }
+  .hero__content { max-width: calc(100vw - 32px); }
+  .hero__title { font-size: clamp(2.35rem, 12vw, 4.4rem); overflow-wrap: anywhere; }
+  .hero__tagline { width: 100%; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 5.2vw, 1.42rem); overflow-wrap: anywhere; }
+  .hero__badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
+  .hero__badges .pill { min-width: 0; width: 100%; padding-inline: 9px; white-space: normal; text-align: center; font-size: .82rem; }
+  .hero__ctas { max-width: 100%; }
+  .theme-switcher { right: 10px; left: auto; top: 76px; padding: 9px 10px; gap: 7px; max-width: calc(100vw - 20px); }
+  .theme-switcher__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .theme-btn { width: 28px; height: 28px; }
+  .section-jump-nav__inner { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .section-jump-nav__link { flex: 0 0 auto; }
+}
+
+</style>
 </head>
 <body>
+<div class="sample-banner">DESIGN PORTFOLIO SAMPLE — fictitious business, for style demonstration only</div>
   <div class="site-shell">
 
     <nav class="site-nav" aria-label="Primary navigation">
@@ -497,9 +694,9 @@
         </a>
         <div class="site-nav__actions" aria-label="Quick actions">
           <div class="lang-switcher" role="group" aria-label="Language / 语言 / Idioma / Tiếng Việt">
-            <button class="lang-btn active" data-lang="en" title="English">🇺🇸 EN</button>
-            <button class="lang-btn" data-lang="zh" title="中文">🇨🇳 中文</button>
-            <button class="lang-btn" data-lang="es" title="Español">🇲🇽 ES</button>
+            <button class="lang-btn active" data-lang="en" title="English">EN</button>
+            <button class="lang-btn" data-lang="zh" title="中文">中文</button>
+            <button class="lang-btn" data-lang="es" title="Español">ES</button>
             
           </div>
           <a class="site-nav__phone" href="tel:3145550192">(314) 555-0192</a>
@@ -509,7 +706,7 @@
     </nav>
 
     <header class="hero" id="top" role="banner" aria-label="Professional lawn care and landscaping in Ballwin, MO">
-      <img src="assets/lawn-hero-v1.jpg" alt="Professional lawn care and landscaping in Ballwin, MO" class="sr-only" aria-hidden="true">
+      <img src="../photos/lawn-hero-001.jpg" alt="Professional lawn care and landscaping in Ballwin, MO" class="sr-only" aria-hidden="true" srcset="../photos/lawn-hero-001-480.webp 480w" sizes="1px">
       <div class="container">
         <div class="hero__content">
           <p class="hero__kicker"><span class="lang-en">Ballwin's Neighborhood Lawn Crew</span><span class="lang-zh">Ballwin 社区草坪团队</span><span class="lang-es">El equipo de jardines del vecindario en Ballwin</span><span class="lang-vi"></span></p>
@@ -588,7 +785,7 @@
           </div>
           <div class="services-grid">
             <article class="service-card">
-              <img class="service-card__image" src="assets/lawn-mowing-v1.jpg" alt="Worker actively mowing a residential front lawn on a sunny day" loading="lazy">
+              <img class="service-card__image" src="../photos/lawn-mowing-001.jpg" alt="Worker actively mowing a residential front lawn on a sunny day" loading="lazy" decoding="async" srcset="../photos/lawn-mowing-001-480.webp 480w, ../photos/lawn-mowing-001-800.webp 800w, ../photos/lawn-mowing-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="service-card__badge"><span class="lang-en">⭐ Most Popular</span><span class="lang-zh">⭐ 最受欢迎</span><span class="lang-es">⭐ Más popular</span><span class="lang-vi"></span></span>
               <div class="service-card__body">
                 <h3 class="service-card__title">
@@ -607,7 +804,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="assets/lawn-mulching-v1.jpg" alt="Landscaper spreading mulch and edging a garden bed at a residential home" loading="lazy">
+              <img class="service-card__image" src="../photos/lawn-mulching-001.jpg" alt="Landscaper spreading mulch and edging a garden bed at a residential home" loading="lazy" decoding="async" srcset="../photos/lawn-mulching-001-480.webp 480w, ../photos/lawn-mulching-001-800.webp 800w, ../photos/lawn-mulching-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
                   <span class="lang-en">Mulching & Bed Work</span>
@@ -625,7 +822,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="assets/lawn-fall-cleanup-v1.jpg" alt="Crew member raking and bagging fall leaves in a residential backyard" loading="lazy">
+              <img class="service-card__image" src="../photos/lawn-fall-cleanup-001.jpg" alt="Crew member raking and bagging fall leaves in a residential backyard" loading="lazy" decoding="async" srcset="../photos/lawn-fall-cleanup-001-480.webp 480w, ../photos/lawn-fall-cleanup-001-800.webp 800w, ../photos/lawn-fall-cleanup-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
                   <span class="lang-en">Spring & Fall Cleanup</span>
@@ -643,7 +840,7 @@
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="assets/lawn-shrub-trimming-v1.jpg" alt="Arborist trimming overgrown shrubs with shears at a suburban home" loading="lazy">
+              <img class="service-card__image" src="../photos/lawn-shrub-trimming-001.jpg" alt="Arborist trimming overgrown shrubs with shears at a suburban home" loading="lazy" decoding="async" srcset="../photos/lawn-shrub-trimming-001-480.webp 480w, ../photos/lawn-shrub-trimming-001-800.webp 800w, ../photos/lawn-shrub-trimming-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
                   <span class="lang-en">Tree & Shrub Trimming</span>
@@ -780,7 +977,9 @@
             </article>
           </div>
           <div class="reviews-footer">
-            <a class="link-arrow" href="https://www.google.com/search?q=Green+Lawn+STL+Ballwin+MO+reviews" target="_blank" rel="noopener"><span class="lang-en">Read all reviews on Google</span><span class="lang-zh">查看 Google 上的全部评价</span><span class="lang-es">Leer todas las reseñas en Google</span><span class="lang-vi"></span></a>
+            <div class="qr-row">
+              <a class="link-arrow" href="https://www.google.com/search?q=Green+Lawn+STL+Ballwin+MO+reviews" target="_blank" rel="noopener"><span class="lang-en">Read all reviews on Google</span><span class="lang-zh">查看 Google 上的全部评价</span><span class="lang-es">Leer todas las reseñas en Google</span><span class="lang-vi"></span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -832,20 +1031,18 @@
                   <tr><th scope="row"><span class="lang-en">Sunday</span><span class="lang-zh">周日</span><span class="lang-es">Domingo</span><span class="lang-vi">Chủ Nhật</span></th><td><span class="lang-en">Closed</span><span class="lang-zh">休息</span><span class="lang-es">Cerrado</span><span class="lang-vi">Đóng Cửa</span></td></tr>
                 </tbody>
               </table>
-              <div style="display:flex; align-items:flex-start; gap:20px; flex-wrap:wrap;">
-                <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-                  <ul class="contact-list" aria-label="Business contact details">
-                                  <li class="contact-list__item">
-                                    <span class="contact-list__icon" aria-hidden="true">☎</span>
-                                    <span><a href="tel:3145550192">(314) 555-0192</a></span>
-                                  </li>
-                                </ul>
-                  <div class="contact-actions">
-                                  <a class="button button--primary" href="tel:3145550192"><span class="lang-en">📞 Call for Free Quote</span><span class="lang-zh">📞 致电获取免费估价</span><span class="lang-es">📞 Llame para una cotización gratuita</span><span class="lang-vi">📞 Gọi Báo Giá Miễn Phí</span></a>
-                                </div>
+              <ul class="contact-list" aria-label="Business contact details">
+                <li class="contact-list__item">
+                  <span class="contact-list__icon" aria-hidden="true">☎</span>
+                  <span><a href="tel:3145550192">(314) 555-0192</a></span>
+                </li>
+              </ul>
+              <div style="display:flex; align-items:flex-end; gap:20px; flex-wrap:wrap;">
+                <div class="contact-actions" style="flex:1; min-width:180px;">
+                  <a class="button button--primary" href="tel:3145550192"><span class="lang-en">📞 Call for Free Quote</span><span class="lang-zh">📞 致电获取免费估价</span><span class="lang-es">📞 Llame para una cotización gratuita</span><span class="lang-vi">📞 Gọi Báo Giá Miễn Phí</span></a>
                 </div>
                 <div class="qr-block">
-                  <img id="qr-vcard" class="qr-block__img" alt="QR code to save our contact">
+                  <img id="qr-vcard" class="qr-block__img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjoAAAI6AQAAAAAGM99tAAAEMUlEQVR4nO2aQY7rOAxECeQAOVKuniP5AAH02ySLlOM/wAAzCzbwtEhsS3zeuOQiaVv/z3gbIECAAAECBAgQIECAriDL8fg5Ph7LXjH7MXsdfs3OIy15P38i8vScAARoLCgiT4Y9PzH/M+c/zv2Yc53hE3mHigUEaCbo0JxHhhKshXGO50n7OV2lHV8HCNBvAqU6QhhLEw1KPQEC9EtAMedvgFdNxPo+8hhAgH4DSHNhzkMiYWFKGIdf+wQtF1csIEAjQTlcCf/2R0GAAI0FbeMtry5hqPDihr1S0XsYIEDzQP3o5zgeG9J2q/ORlDwsqi+AAA0FLa+bWD//Ry4NTaxavyp8MziAAE0FxRVnvLXHb/loHB2y7iEbB2kJIECDQV9NndrtNdFBVr2geyoKCNAcUApD4VFpCasTPsYu1cRnhtutfAgI0ChQnBTS4l2g70xaHdry98V5BAjQRFAaF5N7uYyODHWUsc8IQICmguTVz0OvrzzViH9V5TBbPlq85HcAAZoLyt2+PbjXxFdy7669rM7xbWsAARoGOoc8S2gi5PAsJcRGL038o0QAAZoD0qaejqZFsEvk2tvMNv09pwUEaBSo1OGNSyuXU+ow5agpke2tAAjQUFBWBMOc6+hVSjgjd01cjgABmguKBz7MjFm4l/2FIIlIT6UdvwMgQFNB2tlNbrzN+ZHX29b0tb+looAAzQLls75loZFstkNfKaCtA9SZKSBAg0FHefVQQKedj70Os5uev0sEEKAhoLriyARttkZd+5TSxdEsQICmgtKSn8Ozy7dcTotFhn23Op2oAgI0FaTPYZfci8smJPKuumIG7QX0b4kAAjQI9JYcHCSXY7uFibJ5e3WX0r3lAwjQLFBfMckmxCKv/tIdMlGNmovdJAII0CRQpZjds6zvUVJAVQ63APUdAAEaClIq+gklpDBUSHSu3ytOq2IeXECAxoLWl01fvVSuPWWjn3xd3FNRQIAmgbo2WKVvtenLuKjIEqIyqxsCAjQXpAe+O5W50X+1fEJFVu8HVccBARoKKpMS+3nXUrTHJ6OQXScHBGgwyHuWV5pMfPodZaESULt2QICmgsKwb7mnWa9XArr/qIaYzR9AgGaC0px32rnb9E5K08nrNaDPZgEBGguqyFUWJobukPBLCUbeBhCgoSAzqwe+RBCrgpsGR9Zdrv1WPgQEaBSox9bCTMU8VjYuv6ov62p/AAEaCLIcqQ4t/SgfLZDFrCZSO4AATQW9LnJYW528qi9vNYTSsK+6FyBAc0GXeqFF0fCpiRh9WnUYV8wCBGg+SGlnHYXLSbjt1fG084AA/QZQPPWpjpMmM9ORKZGrsQcEaCbI/ySRFR2gkMgKmrzNVRi38iEgQKNAOSSRdfQbIMdaq98AEtC6GXZAgCaB/vsABAgQIECAAAECBAhQg/4AnKLq0/E8gdsAAAAASUVORK5CYII=" alt="QR code to save our contact">
                   <span class="qr-block__label">📱 Scan to Save Contact</span>
                 </div>
               </div>
@@ -961,24 +1158,6 @@
           btn.classList.add("active");
         });
       });
-    })();
-      (function () {
-      var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
-      s.onload = function () {
-        function makeQR(id, data) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          try {
-            var qr = qrcode(0, "M");
-            qr.addData(data);
-            qr.make();
-            el.src = qr.createDataURL(4, 0);
-          } catch (e) { el.style.display = "none"; }
-        }
-        makeQR("qr-vcard", "BEGIN:VCARD\nVERSION:3.0\nFN:Green Lawn STL\nTEL;TYPE=WORK,VOICE:3145550192\nURL:https://myzhz001.github.io/green-lawn-stl/\nEND:VCARD");
-      };
-      document.body.appendChild(s);
     })();
   </script>
 </body>
