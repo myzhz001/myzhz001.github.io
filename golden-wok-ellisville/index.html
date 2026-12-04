@@ -1,19 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="crimson-heritage">
+<html lang="en" data-lang="en" data-recipe="editorial-feast" data-theme="crimson-heritage">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Golden Wok — Fresh Pan-Asian Cuisine in Ellisville, MO | (636) 230-8966</title>
-  <meta name="description" content="Golden Wok — 15941 Manchester Rd, Ellisville MO 63011. Fresh Chinese, Thai & Vietnamese made to order since 1991. Call (636) 230-8966.">
+  <meta name="description" content="Golden Wok — 15941 Manchester Rd, Ellisville MO 63011. Fresh Chinese, Thai &amp; Vietnamese made to order since 1991. Call (636) 230-8966.">
   <meta name="theme-color" content="#8B1A1A">
   <meta property="og:title" content="Golden Wok — Fresh Pan-Asian Cuisine in Ellisville, MO | (636) 230-8966">
-  <meta property="og:description" content="Golden Wok — 15941 Manchester Rd, Ellisville MO 63011. Fresh Chinese, Thai & Vietnamese made to order since 1991. Call (636) 230-8966.">
+  <meta property="og:description" content="Golden Wok — 15941 Manchester Rd, Ellisville MO 63011. Fresh Chinese, Thai &amp; Vietnamese made to order since 1991. Call (636) 230-8966.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/golden-wok-ellisville">
   <meta property="og:image" content="../photos/restaurant-hero-005.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Theme 1: Crimson Heritage (default) ── */
     :root, [data-theme="crimson-heritage"] {
@@ -1276,6 +1273,165 @@
   .site-nav__actions { display: flex; }
   .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
 }
+
+/* Generated pictures (scripts/enhance_html.py adds the element when any photo has origin: generated). */
+.illustrative-note {
+  margin: 0; padding: 12px 16px 20px; text-align: center; opacity: 0.75;
+  font: 400 12px/1.4 system-ui, sans-serif;
+}
+
+/* Fictional demo sites (scripts/enhance_html.py adds the element). Fixed height so the
+   sticky header can sit directly under it instead of behind it. */
+.sample-banner {
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box; height: 34px;
+  display: flex; align-items: center; justify-content: center; padding: 0 12px;
+  background: #111; color: #fff; text-align: center;
+  font: 600 13px/1.25 system-ui, sans-serif; letter-spacing: 0.02em;
+}
+body:has(> .sample-banner) .site-nav { top: 34px; }
+body:has(> .sample-banner) .theme-switcher { top: 112px; }   /* 78px + banner */
+@media (max-width: 600px) {
+  .sample-banner { height: 46px; font-size: 12px; }
+  body:has(> .sample-banner) .site-nav { top: 46px; }
+  body:has(> .sample-banner) .theme-switcher { top: 124px; }
+}
+</style>
+<style id="design-system-shared">
+/* Owned composable design system. Recipes change visual grammar without changing facts. */
+
+:root {
+  --ds-display: "Iowan Old Style", Lora, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ds-body: "Avenir Next", Avenir, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-mono: "SFMono-Regular", Menlo, Monaco, monospace;
+  --ds-radius: 12px;
+  --ds-rule: color-mix(in srgb, currentColor 18%, transparent);
+  --ds-enter: 620ms cubic-bezier(.2,.75,.2,1);
+}
+
+html { max-width: 100%; overflow-x: clip; }
+body, .site-shell { max-width: 100vw; font-family: var(--ds-body); overflow-x: clip; }
+:where(h1, h2, h3, .hero__title, .section__title) {
+  font-family: var(--ds-display);
+  text-wrap: balance;
+}
+:where(p, li, .hero__tagline, .section__intro) { text-wrap: pretty; }
+:where(a, button):focus-visible { outline: 3px solid var(--color-accent, #C9A84C); outline-offset: 4px; }
+:where(.service-card, .menu-card, .review-card, .contact-card) { border-radius: var(--ds-radius); }
+.map-fallback { display: grid; min-height: 180px; place-items: center; padding: 28px; border: 1px dashed var(--ds-rule); text-align: center; color: color-mix(in srgb, currentColor 68%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); }
+
+/* Recipe: editorial food culture, not a generic restaurant card grid. */
+html[data-recipe="editorial-feast"] {
+  --ds-display: "Iowan Old Style", Baskerville, Lora, "Times New Roman", serif;
+  --ds-radius: 8px;
+}
+html[data-recipe="editorial-feast"] :where(.menu-card, .review-card) {
+  border-top: 3px solid var(--color-accent, #C9A84C);
+  box-shadow: 0 18px 50px rgb(30 22 15 / 8%);
+}
+html[data-recipe="editorial-feast"] .section__eyebrow { letter-spacing: .22em; }
+
+/* Recipe: sharp urban market language. */
+html[data-recipe="market-modern"] {
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-radius: 2px;
+}
+html[data-recipe="market-modern"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.035em;
+}
+html[data-recipe="market-modern"] :where(.menu-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: 9px 9px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* Recipes for care businesses: calm, tactile, and specific. */
+html[data-recipe="quiet-luxe"] { --ds-radius: 26px; }
+html[data-recipe="quiet-luxe"] :where(.service-card, .review-card) {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: 0 24px 70px rgb(19 28 45 / 9%);
+}
+html[data-recipe="quiet-luxe"] .hero__content { max-width: 720px; }
+
+html[data-recipe="atelier-soft"] {
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-radius: 14px;
+}
+html[data-recipe="atelier-soft"] :where(.service-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: none;
+}
+html[data-recipe="atelier-soft"] .section__eyebrow::before { content: "№ "; font-family: var(--ds-mono); }
+
+/* Trade recipes emphasize evidence and work, not glossy startup styling. */
+html[data-recipe="trade-cinematic"] {
+  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", "Source Sans 3", sans-serif;
+  --ds-radius: 4px;
+}
+html[data-recipe="trade-cinematic"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.04em; text-transform: uppercase;
+}
+html[data-recipe="trade-cinematic"] .service-card { border-bottom: 5px solid var(--color-primary); }
+
+html[data-recipe="field-ledger"] { --ds-radius: 0; counter-reset: offering; }
+html[data-recipe="field-ledger"] .service-card { counter-increment: offering; border: 1px solid var(--ds-rule); box-shadow: none; }
+html[data-recipe="field-ledger"] .service-card__body::before {
+  content: "SERVICE 0" counter(offering); display: block; margin-bottom: 12px;
+  font: 700 .72rem/1 var(--ds-body); letter-spacing: .18em; opacity: .64;
+}
+
+/* One coordinated entrance; all motion disappears when the visitor requests it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * { animation: ds-enter var(--ds-enter) both; }
+  .hero__content > :nth-child(2) { animation-delay: 70ms; }
+  .hero__content > :nth-child(3) { animation-delay: 140ms; }
+  .hero__content > :nth-child(4) { animation-delay: 210ms; }
+  @keyframes ds-enter { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Mobile containment fixes the measured 390 px baseline clipping. */
+@media (max-width: 767px) {
+  .container, .site-nav__inner, .hero__content { width: calc(100% - 32px); max-width: calc(100vw - 32px); }
+  .site-nav__inner { gap: 8px; overflow: hidden; }
+  .site-nav__brand { min-width: 0; max-width: calc(100% - 140px); flex: 1 1 auto; gap: 8px; }
+  .site-nav__mark { flex: 0 0 auto; }
+  .site-nav__name { font-size: clamp(.88rem, 4.2vw, 1.08rem); }
+  .site-nav__actions { flex: 0 0 132px; width: 132px; min-width: 0; gap: 4px; }
+  .lang-switcher { display: flex; width: 132px; max-width: 132px; gap: 2px; overflow: hidden; scrollbar-width: none; }
+  .lang-switcher::-webkit-scrollbar { display: none; }
+  .lang-btn { flex: 1 1 26px; min-width: 26px; padding-inline: 1px; font-size: .66rem; }
+  .hero__content { max-width: calc(100vw - 32px); }
+  .hero__title { font-size: clamp(2.35rem, 12vw, 4.4rem); overflow-wrap: anywhere; }
+  .hero__tagline { width: 100%; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 5.2vw, 1.42rem); overflow-wrap: anywhere; }
+  .hero__badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
+  .hero__badges .pill { min-width: 0; width: 100%; padding-inline: 9px; white-space: normal; text-align: center; font-size: .82rem; }
+  .hero__ctas { max-width: 100%; }
+  .theme-switcher { right: 10px; left: auto; top: 76px; padding: 9px 10px; gap: 7px; max-width: calc(100vw - 20px); }
+  .theme-switcher__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .theme-btn { width: 28px; height: 28px; }
+  .section-jump-nav__inner { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .section-jump-nav__link { flex: 0 0 auto; }
+}
+
+@media (max-width: 430px) {
+  .hero__badges { width: 100% !important; grid-template-columns: minmax(0, 1fr); }
+  .hero__badges .pill { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+</style>
+<style id="fonts-shared">
+/* Bundled OFL-1.1 fonts (fonts/README.md). Only downloaded when a system font earlier in the stack is missing. */
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 </style>
 </head>
 <body>
@@ -1311,7 +1467,7 @@
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:+16362308966"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
-            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
+            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
           </div>
           <p class="hero__phone-display"><a href="tel:+16362308966">(636) 230-8966</a></p>
           <a class="link-arrow hero__menu-link" href="#menu-highlights"><span class="lang-en">View Full Menu</span><span class="lang-zh">查看完整菜单</span><span class="lang-es">Ver menú completo</span></a>
@@ -1338,26 +1494,26 @@
           </div>
           <div class="menu-grid">
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-noodle-dishes-001.jpg" alt="Noodle Dishes" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-noodle-dishes-001-480.webp 480w, ../photos/restaurant-dish-noodle-dishes-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/restaurant-dish-pad-thai-002.jpg" alt="Noodle Dishes (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/restaurant-dish-pad-thai-002-480.webp 480w, ../photos/restaurant-dish-pad-thai-002-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="menu-card__badge"><span class="lang-en">Fan Favorite</span><span class="lang-zh">人气之选</span><span class="lang-es">Favorito</span></span>
               <h3 class="menu-card__title"><span class="lang-en">Noodle Dishes</span><span class="lang-zh">面食</span><span class="lang-es">Fideos</span></h3>
               <p class="menu-card__description"><span class="lang-en">Pad Thai, lo mein, chow fun, and pan-fried noodles — wok-tossed fresh for every order. The Pad Thai is the one regulars drive across town for.</span><span class="lang-zh">泰式炒河粉、捞面、炒河粉、煎面——每份现炒出锅。招牌泰式炒河粉是回头客专程驱车来吃的那一道。</span><span class="lang-es">Pad Thai, lo mein, chow fun y fideos fritos — salteados frescos en cada orden. El Pad Thai es el plato por el que los clientes cruzan la ciudad.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the Pad Thai</span><span class="lang-zh">推荐：推荐泰式炒河粉</span><span class="lang-es">Pruebe: Pruebe el Pad Thai</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-starters-rolls-001.jpg" alt="Starters & Rolls" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-starters-rolls-001-480.webp 480w, ../photos/restaurant-dish-starters-rolls-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
-              <h3 class="menu-card__title"><span class="lang-en">Starters & Rolls</span><span class="lang-zh">开胃小食</span><span class="lang-es">Entradas y rollos</span></h3>
+              <img class="menu-card__image" src="../photos/restaurant-dish-starters-rolls-002.jpg" alt="Starters &amp; Rolls (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/restaurant-dish-starters-rolls-002-480.webp 480w, ../photos/restaurant-dish-starters-rolls-002-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <h3 class="menu-card__title"><span class="lang-en">Starters &amp; Rolls</span><span class="lang-zh">开胃小食</span><span class="lang-es">Entradas y rollos</span></h3>
               <p class="menu-card__description"><span class="lang-en">Handmade spring rolls, fresh salad rolls, crab rangoon, and pot stickers — all made fresh, never frozen, with huge portions that surprise first-timers.</span><span class="lang-zh">手工春卷、鲜蔬卷、炸蟹角、锅贴——全部手工现做，绝不冷冻，分量大到让初次来的客人惊喜。</span><span class="lang-es">Rollos primavera hechos a mano, rollos de ensalada fresca, crab rangoon y potstickers — todo hecho fresco, nunca congelado, con porciones enormes.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the fresh salad rolls</span><span class="lang-zh">推荐：推荐鲜蔬卷</span><span class="lang-es">Pruebe: Pruebe los rollos de ensalada</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-soups-001.jpg" alt="Soups" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-soups-001-480.webp 480w, ../photos/restaurant-dish-soups-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/restaurant-dish-soups-001.jpg" alt="Soups (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/restaurant-dish-soups-001-480.webp 480w, ../photos/restaurant-dish-soups-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Soups</span><span class="lang-zh">汤品</span><span class="lang-es">Sopas</span></h3>
               <p class="menu-card__description"><span class="lang-en">Hot and sour, egg drop, wonton, and Thai coconut soup — all made from scratch daily. Gluten-free options available across the soup menu.</span><span class="lang-zh">酸辣汤、蛋花汤、馄饨汤、泰式椰汁汤——每天现熬。汤品菜单提供无麸质选项。</span><span class="lang-es">Sopa agripicante, sopa de huevo, wonton y sopa tailandesa de coco — todas hechas desde cero a diario. Opciones sin gluten disponibles.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the hot and sour soup</span><span class="lang-zh">推荐：推荐酸辣汤</span><span class="lang-es">Pruebe: Pruebe la sopa agripicante</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/restaurant-dish-main-dishes-001.jpg" alt="Main Dishes" loading="lazy" decoding="async" srcset="../photos/restaurant-dish-main-dishes-001-480.webp 480w, ../photos/restaurant-dish-main-dishes-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/restaurant-dish-main-dishes-001.jpg" alt="Main Dishes (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/restaurant-dish-main-dishes-001-480.webp 480w, ../photos/restaurant-dish-main-dishes-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Main Dishes</span><span class="lang-zh">主菜</span><span class="lang-es">Platos principales</span></h3>
               <p class="menu-card__description"><span class="lang-en">Orange chicken, beef with broccoli, pad see ew, Thai curry, and Vietnamese-style stir-fries — enormous portions that Jake and Diana make personally.</span><span class="lang-zh">陈皮鸡、西兰花牛肉、泰式宽粉、泰式咖喱、越式快炒——超大分量，由Jake和Diana亲手烹制。</span><span class="lang-es">Pollo a la naranja, carne con brócoli, pad see ew, curry tailandés y salteados vietnamitas — porciones enormes preparadas personalmente por Jake y Diana.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the orange chicken</span><span class="lang-zh">推荐：推荐陈皮鸡</span><span class="lang-es">Pruebe: Pruebe el pollo a la naranja</span></span>
@@ -1384,8 +1540,8 @@
               <p class="section__eyebrow"><span class="lang-en">Our Story</span><span class="lang-zh">我们的故事</span><span class="lang-es">Nuestra Historia</span></p>
               <h2 class="section__title" id="story-title"><span class="lang-en">A Local Favorite in Ellisville</span><span class="lang-zh">Ellisville 的街坊老店</span><span class="lang-es">Un favorito local en Ellisville</span></h2>
               <p><span class="lang-en">Golden Wok has been a fixture on Manchester Road since 1991 — long before the strip became the restaurant corridor it is today. Jake and Diana opened the kitchen with a simple rule that still holds 35 years later: every dish goes out fresh, made to order, with no shortcuts.</span><span class="lang-zh">Golden Wok 自1991年起便扎根 Manchester Road——远早于这条路成为今天的餐饮长廊。Jake 和 Diana 开店时立下一条至今不变的规矩：每道菜现点现做，绝不偷工减料。</span><span class="lang-es">Golden Wok ha sido un pilar en Manchester Road desde 1991 — mucho antes de que la franja se convirtiera en el corredor gastronómico que es hoy. Jake y Diana abrieron la cocina con una regla sencilla que sigue vigente 35 años después: cada plato sale fresco, hecho al momento, sin atajos.</span></p>
-              <p><span class="lang-en">What started as a traditional Chinese menu has grown to include Thai and Vietnamese dishes, driven by customer requests and the owners' passion for the broader pan-Asian kitchen. The Pad Thai became the most-talked-about dish in the neighborhood — and the soups are made from scratch every single morning.</span><span class="lang-zh">从最初的传统中餐菜单，到如今融合泰式和越式菜品——这一切源于客人的需求和老板对泛亚料理的热爱。泰式炒河粉成了街坊间最受热议的一道菜，而汤品每天清晨从头熬制。</span><span class="lang-es">Lo que empezó como un menú chino tradicional ha crecido para incluir platos tailandeses y vietnamitas, impulsado por los pedidos de los clientes y la pasión de los dueños por la cocina pan-asiática. El Pad Thai se convirtió en el plato más comentado del vecindario — y las sopas se preparan desde cero cada mañana.</span></p>
-              <p><span class="lang-en">"The owners make everyone feel like family," is something regulars say time and again. Golden Wok is the rare restaurant where the same customers have been coming in for 20 years — and where gluten-free diners can eat without worry, because Jake and Diana take every request seriously.</span><span class="lang-zh">「老板让每个人都有回家的感觉」——这是回头客们反复提到的。Golden Wok 是那种同一批客人光顾了20年的稀有餐厅；无麸质饮食的客人也能放心用餐，因为 Jake 和 Diana 认真对待每一个需求。</span><span class="lang-es">"Los dueños hacen que todos se sientan en familia" es algo que los clientes frecuentes dicen una y otra vez. Golden Wok es ese restaurante especial donde los mismos clientes llevan 20 años viniendo — y donde los comensales sin gluten pueden comer sin preocupaciones, porque Jake y Diana toman cada solicitud en serio.</span></p>
+              <p><span class="lang-en">What started as a traditional Chinese menu has grown to include Thai and Vietnamese dishes, driven by customer requests and the owners&#x27; passion for the broader pan-Asian kitchen. The Pad Thai became the most-talked-about dish in the neighborhood — and the soups are made from scratch every single morning.</span><span class="lang-zh">从最初的传统中餐菜单，到如今融合泰式和越式菜品——这一切源于客人的需求和老板对泛亚料理的热爱。泰式炒河粉成了街坊间最受热议的一道菜，而汤品每天清晨从头熬制。</span><span class="lang-es">Lo que empezó como un menú chino tradicional ha crecido para incluir platos tailandeses y vietnamitas, impulsado por los pedidos de los clientes y la pasión de los dueños por la cocina pan-asiática. El Pad Thai se convirtió en el plato más comentado del vecindario — y las sopas se preparan desde cero cada mañana.</span></p>
+              <p><span class="lang-en">&quot;The owners make everyone feel like family,&quot; is something regulars say time and again. Golden Wok is the rare restaurant where the same customers have been coming in for 20 years — and where gluten-free diners can eat without worry, because Jake and Diana take every request seriously.</span><span class="lang-zh">「老板让每个人都有回家的感觉」——这是回头客们反复提到的。Golden Wok 是那种同一批客人光顾了20年的稀有餐厅；无麸质饮食的客人也能放心用餐，因为 Jake 和 Diana 认真对待每一个需求。</span><span class="lang-es">&quot;Los dueños hacen que todos se sientan en familia&quot; es algo que los clientes frecuentes dicen una y otra vez. Golden Wok es ese restaurante especial donde los mismos clientes llevan 20 años viniendo — y donde los comensales sin gluten pueden comer sin preocupaciones, porque Jake y Diana toman cada solicitud en serio.</span></p>
             </div>
             <aside class="signature-card" aria-label="Signature dish highlight">
               <span class="signature-card__badge"><span class="lang-en">35 Years Serving Ellisville</span><span class="lang-zh">扎根Ellisville 35年</span><span class="lang-es">35 Años sirviendo a Ellisville</span></span>
@@ -1511,7 +1667,7 @@
               <p class="contact-address">📍 15941 Manchester Rd, Ellisville, MO 63011</p>
               <div class="map-wrap">
                 <iframe
-                  src="https://maps.google.com/maps?q=Golden+Wok+15941+Manchester+Rd+Ellisville+MO+63011&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                  src="https://maps.google.com/maps?q=Golden+Wok+15941+Manchester+Rd+Ellisville+MO+63011&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
                   title="Map showing Golden Wok at 15941 Manchester Rd, Ellisville, MO 63011"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -1519,7 +1675,7 @@
                 </iframe>
               </div>
               <div class="map-actions">
-                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
+                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
                 <a class="link-arrow" href="#menu-highlights"><span class="lang-en">View Full Menu</span><span class="lang-zh">查看完整菜单</span><span class="lang-es">Ver menú completo</span></a>
               </div>
             </article>
@@ -1608,7 +1764,7 @@
       <span class="mobile-call-bar__number">(636) 230-8966</span>
     </span>
   </a>
-  <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener">
+  <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=15941+Manchester+Rd+Ellisville+MO+63011" target="_blank" rel="noopener">
     <span class="mobile-call-bar__icon">📍</span>
     <span class="mobile-call-bar__label"><span class="lang-en">Directions</span><span class="lang-zh">导航</span><span class="lang-es">Cómo llegar</span></span>
   </a>
@@ -1643,6 +1799,7 @@
       });
     })();
   </script>
+<p class="illustrative-note">Photos on this page are illustrative and do not show this business.</p>
 <script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "Closed"}, {"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "11:30 AM – 8:30 PM", "open": 690, "close": 1230}, {"raw": "12:00 PM – 8:30 PM", "open": 720, "close": 1230}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
 <script id="open-status">
 /* open_status.js — injected by scripts/enhance_html.py together with

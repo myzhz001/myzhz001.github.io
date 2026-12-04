@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="mocha-warmth">
+<html lang="en" data-lang="en" data-recipe="market-modern" data-theme="mocha-warmth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,9 +11,6 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/pho-vietnamese-ballwin">
   <meta property="og:image" content="../photos/vietnamese-hero-001.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Theme 1: Crimson Heritage (default) ── */
     :root, [data-theme="crimson-heritage"] {
@@ -1276,6 +1273,165 @@
   .site-nav__actions { display: flex; }
   .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
 }
+
+/* Generated pictures (scripts/enhance_html.py adds the element when any photo has origin: generated). */
+.illustrative-note {
+  margin: 0; padding: 12px 16px 20px; text-align: center; opacity: 0.75;
+  font: 400 12px/1.4 system-ui, sans-serif;
+}
+
+/* Fictional demo sites (scripts/enhance_html.py adds the element). Fixed height so the
+   sticky header can sit directly under it instead of behind it. */
+.sample-banner {
+  position: sticky; top: 0; z-index: 9999; box-sizing: border-box; height: 34px;
+  display: flex; align-items: center; justify-content: center; padding: 0 12px;
+  background: #111; color: #fff; text-align: center;
+  font: 600 13px/1.25 system-ui, sans-serif; letter-spacing: 0.02em;
+}
+body:has(> .sample-banner) .site-nav { top: 34px; }
+body:has(> .sample-banner) .theme-switcher { top: 112px; }   /* 78px + banner */
+@media (max-width: 600px) {
+  .sample-banner { height: 46px; font-size: 12px; }
+  body:has(> .sample-banner) .site-nav { top: 46px; }
+  body:has(> .sample-banner) .theme-switcher { top: 124px; }
+}
+</style>
+<style id="design-system-shared">
+/* Owned composable design system. Recipes change visual grammar without changing facts. */
+
+:root {
+  --ds-display: "Iowan Old Style", Lora, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ds-body: "Avenir Next", Avenir, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-mono: "SFMono-Regular", Menlo, Monaco, monospace;
+  --ds-radius: 12px;
+  --ds-rule: color-mix(in srgb, currentColor 18%, transparent);
+  --ds-enter: 620ms cubic-bezier(.2,.75,.2,1);
+}
+
+html { max-width: 100%; overflow-x: clip; }
+body, .site-shell { max-width: 100vw; font-family: var(--ds-body); overflow-x: clip; }
+:where(h1, h2, h3, .hero__title, .section__title) {
+  font-family: var(--ds-display);
+  text-wrap: balance;
+}
+:where(p, li, .hero__tagline, .section__intro) { text-wrap: pretty; }
+:where(a, button):focus-visible { outline: 3px solid var(--color-accent, #C9A84C); outline-offset: 4px; }
+:where(.service-card, .menu-card, .review-card, .contact-card) { border-radius: var(--ds-radius); }
+.map-fallback { display: grid; min-height: 180px; place-items: center; padding: 28px; border: 1px dashed var(--ds-rule); text-align: center; color: color-mix(in srgb, currentColor 68%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); }
+
+/* Recipe: editorial food culture, not a generic restaurant card grid. */
+html[data-recipe="editorial-feast"] {
+  --ds-display: "Iowan Old Style", Baskerville, Lora, "Times New Roman", serif;
+  --ds-radius: 8px;
+}
+html[data-recipe="editorial-feast"] :where(.menu-card, .review-card) {
+  border-top: 3px solid var(--color-accent, #C9A84C);
+  box-shadow: 0 18px 50px rgb(30 22 15 / 8%);
+}
+html[data-recipe="editorial-feast"] .section__eyebrow { letter-spacing: .22em; }
+
+/* Recipe: sharp urban market language. */
+html[data-recipe="market-modern"] {
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-radius: 2px;
+}
+html[data-recipe="market-modern"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.035em;
+}
+html[data-recipe="market-modern"] :where(.menu-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: 9px 9px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* Recipes for care businesses: calm, tactile, and specific. */
+html[data-recipe="quiet-luxe"] { --ds-radius: 26px; }
+html[data-recipe="quiet-luxe"] :where(.service-card, .review-card) {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: 0 24px 70px rgb(19 28 45 / 9%);
+}
+html[data-recipe="quiet-luxe"] .hero__content { max-width: 720px; }
+
+html[data-recipe="atelier-soft"] {
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
+  --ds-radius: 14px;
+}
+html[data-recipe="atelier-soft"] :where(.service-card, .review-card) {
+  border: 1px solid var(--ds-rule); box-shadow: none;
+}
+html[data-recipe="atelier-soft"] .section__eyebrow::before { content: "№ "; font-family: var(--ds-mono); }
+
+/* Trade recipes emphasize evidence and work, not glossy startup styling. */
+html[data-recipe="trade-cinematic"] {
+  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", "Source Sans 3", sans-serif;
+  --ds-radius: 4px;
+}
+html[data-recipe="trade-cinematic"] :where(.hero__title, .section__title) {
+  font-weight: 800; letter-spacing: -.04em; text-transform: uppercase;
+}
+html[data-recipe="trade-cinematic"] .service-card { border-bottom: 5px solid var(--color-primary); }
+
+html[data-recipe="field-ledger"] { --ds-radius: 0; counter-reset: offering; }
+html[data-recipe="field-ledger"] .service-card { counter-increment: offering; border: 1px solid var(--ds-rule); box-shadow: none; }
+html[data-recipe="field-ledger"] .service-card__body::before {
+  content: "SERVICE 0" counter(offering); display: block; margin-bottom: 12px;
+  font: 700 .72rem/1 var(--ds-body); letter-spacing: .18em; opacity: .64;
+}
+
+/* One coordinated entrance; all motion disappears when the visitor requests it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * { animation: ds-enter var(--ds-enter) both; }
+  .hero__content > :nth-child(2) { animation-delay: 70ms; }
+  .hero__content > :nth-child(3) { animation-delay: 140ms; }
+  .hero__content > :nth-child(4) { animation-delay: 210ms; }
+  @keyframes ds-enter { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Mobile containment fixes the measured 390 px baseline clipping. */
+@media (max-width: 767px) {
+  .container, .site-nav__inner, .hero__content { width: calc(100% - 32px); max-width: calc(100vw - 32px); }
+  .site-nav__inner { gap: 8px; overflow: hidden; }
+  .site-nav__brand { min-width: 0; max-width: calc(100% - 140px); flex: 1 1 auto; gap: 8px; }
+  .site-nav__mark { flex: 0 0 auto; }
+  .site-nav__name { font-size: clamp(.88rem, 4.2vw, 1.08rem); }
+  .site-nav__actions { flex: 0 0 132px; width: 132px; min-width: 0; gap: 4px; }
+  .lang-switcher { display: flex; width: 132px; max-width: 132px; gap: 2px; overflow: hidden; scrollbar-width: none; }
+  .lang-switcher::-webkit-scrollbar { display: none; }
+  .lang-btn { flex: 1 1 26px; min-width: 26px; padding-inline: 1px; font-size: .66rem; }
+  .hero__content { max-width: calc(100vw - 32px); }
+  .hero__title { font-size: clamp(2.35rem, 12vw, 4.4rem); overflow-wrap: anywhere; }
+  .hero__tagline { width: 100%; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 5.2vw, 1.42rem); overflow-wrap: anywhere; }
+  .hero__badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 100%; }
+  .hero__badges .pill { min-width: 0; width: 100%; padding-inline: 9px; white-space: normal; text-align: center; font-size: .82rem; }
+  .hero__ctas { max-width: 100%; }
+  .theme-switcher { right: 10px; left: auto; top: 76px; padding: 9px 10px; gap: 7px; max-width: calc(100vw - 20px); }
+  .theme-switcher__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .theme-btn { width: 28px; height: 28px; }
+  .section-jump-nav__inner { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .section-jump-nav__link { flex: 0 0 auto; }
+}
+
+@media (max-width: 430px) {
+  .hero__badges { width: 100% !important; grid-template-columns: minmax(0, 1fr); }
+  .hero__badges .pill { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+</style>
+<style id="fonts-shared">
+/* Bundled OFL-1.1 fonts (fonts/README.md). Only downloaded when a system font earlier in the stack is missing. */
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 </style>
 </head>
 <body>
@@ -1303,7 +1459,7 @@
         <div class="hero__content">
           <p class="hero__kicker"><span class="lang-en">Ballwin Restaurant</span><span class="lang-zh">Ballwin 餐厅</span><span class="lang-es">Restaurante en Ballwin</span></p>
           <h1 class="hero__title">Pho Vietnamese</h1>
-          <p class="hero__tagline"><span class="lang-en">Ballwin's Hidden Gem for Authentic Vietnamese Pho</span><span class="lang-zh">Ballwin 的越南粉隐藏宝藏</span><span class="lang-es">La joya escondida de Ballwin para pho vietnamita auténtico</span></p>
+          <p class="hero__tagline"><span class="lang-en">Ballwin&#x27;s Hidden Gem for Authentic Vietnamese Pho</span><span class="lang-zh">Ballwin 的越南粉隐藏宝藏</span><span class="lang-es">La joya escondida de Ballwin para pho vietnamita auténtico</span></p>
           <div class="hero__badges" aria-label="Restaurant highlights">
             <span class="pill">📍 Ballwin</span>
             <span class="pill"><span class="lang-en">🍽 5 Years Serving</span><span class="lang-zh">🍽 5 年老店</span><span class="lang-es">🍽 5 Años sirviendo</span></span>
@@ -1311,7 +1467,7 @@
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:+16362203688"><span class="lang-en">Call to Order</span><span class="lang-zh">致电点餐</span><span class="lang-es">Llamar para ordenar</span></a>
-            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
+            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
           </div>
           <p class="hero__phone-display"><a href="tel:+16362203688">(636) 220-3688</a></p>
           <a class="link-arrow hero__menu-link" href="#menu-highlights"><span class="lang-en">View Full Menu</span><span class="lang-zh">查看完整菜单</span><span class="lang-es">Ver menú completo</span></a>
@@ -1338,27 +1494,27 @@
           </div>
           <div class="menu-grid">
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/vietnamese-pho-001.jpg" alt="Pho" loading="lazy" decoding="async" srcset="../photos/vietnamese-pho-001-480.webp 480w, ../photos/vietnamese-pho-001-800.webp 800w, ../photos/vietnamese-pho-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/vietnamese-pho-001.jpg" alt="Pho (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/vietnamese-pho-001-480.webp 480w, ../photos/vietnamese-pho-001-800.webp 800w, ../photos/vietnamese-pho-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="menu-card__badge"><span class="lang-en">Fan Favorite</span><span class="lang-zh">人气之选</span><span class="lang-es">Favorito</span></span>
               <h3 class="menu-card__title"><span class="lang-en">Pho</span><span class="lang-zh">越南牛肉粉</span><span class="lang-es">Pho</span></h3>
               <p class="menu-card__description"><span class="lang-en">Traditional Vietnamese pho with rich beef broth simmered for hours, fresh rice noodles, and your choice of protein — served with bean sprouts, Thai basil, and lime. The dish that gives this restaurant its name.</span><span class="lang-zh">传统越南牛肉粉，浓郁牛骨汤慢炖数小时，搭配新鲜河粉和自选蛋白质——配豆芽、泰国罗勒和青柠上桌。这道菜就是这家店的招牌。</span><span class="lang-es">Pho vietnamita tradicional con caldo de res cocido a fuego lento durante horas, fideos de arroz frescos y su elección de proteína — servido con brotes de soja, albahaca tailandesa y limón. El plato que le da nombre a este restaurante.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the house pho</span><span class="lang-zh">推荐：推荐招牌牛肉粉</span><span class="lang-es">Pruebe: Pruebe el pho de la casa</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/vietnamese-banh-mi-sandwiches-001.jpg" alt="Banh Mi Sandwiches" loading="lazy" decoding="async" srcset="../photos/vietnamese-banh-mi-sandwiches-001-480.webp 480w, ../photos/vietnamese-banh-mi-sandwiches-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/vietnamese-banh-mi-sandwiches-001.jpg" alt="Banh Mi Sandwiches (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/vietnamese-banh-mi-sandwiches-001-480.webp 480w, ../photos/vietnamese-banh-mi-sandwiches-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Banh Mi Sandwiches</span><span class="lang-zh">越式法棍三明治</span><span class="lang-es">Bánh Mì</span></h3>
               <p class="menu-card__description"><span class="lang-en">Crispy baguette loaded with your choice of grilled pork, chicken, or tofu — topped with pickled daikon, carrots, cilantro, jalapeno, and house-made pate. Crunchy, fresh, and bold.</span><span class="lang-zh">酥脆法棍夹自选烤猪肉、鸡肉或豆腐——配腌萝卜、胡萝卜丝、香菜、墨西哥辣椒和自制肉酱。酥脆、新鲜、味道浓郁。</span><span class="lang-es">Baguette crujiente relleno con su elección de cerdo a la parrilla, pollo o tofu — cubierto con daikon encurtido, zanahorias, cilantro, jalapeño y paté de la casa. Crujiente, fresco y audaz.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the banh mi</span><span class="lang-zh">推荐：推荐越式法棍</span><span class="lang-es">Pruebe: Pruebe el bánh mì</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/vietnamese-rice-plates-001.jpg" alt="Rice Plates" loading="lazy" decoding="async" srcset="../photos/vietnamese-rice-plates-001-480.webp 480w, ../photos/vietnamese-rice-plates-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="menu-card__image" src="../photos/vietnamese-rice-plates-001.jpg" alt="Rice Plates (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/vietnamese-rice-plates-001-480.webp 480w, ../photos/vietnamese-rice-plates-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <h3 class="menu-card__title"><span class="lang-en">Rice Plates</span><span class="lang-zh">越式饭</span><span class="lang-es">Platos de arroz</span></h3>
               <p class="menu-card__description"><span class="lang-en">Broken rice plates with lemongrass chicken, grilled pork chops, or shrimp — served with a fried egg, pickled vegetables, and fish sauce. Generous portions that keep families coming back.</span><span class="lang-zh">碎米饭配香茅鸡、烤猪排或虾——搭配煎蛋、腌菜和鱼露。分量十足，让全家人都爱回来。</span><span class="lang-es">Platos de arroz quebrado con pollo al limoncillo, chuletas de cerdo a la parrilla o camarones — servidos con huevo frito, vegetales encurtidos y salsa de pescado. Porciones generosas que hacen que las familias regresen.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the lemongrass chicken</span><span class="lang-zh">推荐：推荐香茅鸡</span><span class="lang-es">Pruebe: Pruebe el pollo al limoncillo</span></span>
             </article>
             <article class="menu-card">
-              <img class="menu-card__image" src="../photos/vietnamese-vietnamese-coffee-drinks-001.jpg" alt="Vietnamese Coffee & Drinks" loading="lazy" decoding="async" srcset="../photos/vietnamese-vietnamese-coffee-drinks-001-480.webp 480w, ../photos/vietnamese-vietnamese-coffee-drinks-001-800.webp 800w, ../photos/vietnamese-vietnamese-coffee-drinks-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
-              <h3 class="menu-card__title"><span class="lang-en">Vietnamese Coffee & Drinks</span><span class="lang-zh">越南咖啡与饮品</span><span class="lang-es">Café vietnamita y bebidas</span></h3>
+              <img class="menu-card__image" src="../photos/vietnamese-vietnamese-coffee-drinks-002.jpg" alt="Vietnamese Coffee &amp; Drinks (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/vietnamese-vietnamese-coffee-drinks-002-480.webp 480w, ../photos/vietnamese-vietnamese-coffee-drinks-002-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <h3 class="menu-card__title"><span class="lang-en">Vietnamese Coffee &amp; Drinks</span><span class="lang-zh">越南咖啡与饮品</span><span class="lang-es">Café vietnamita y bebidas</span></h3>
               <p class="menu-card__description"><span class="lang-en">Traditional Vietnamese iced coffee with condensed milk, Thai tea, fresh coconut water, and smoothies — the perfect complement to any meal or a refreshing standalone treat.</span><span class="lang-zh">传统越南冰咖啡配炼乳、泰式奶茶、新鲜椰子水和奶昔——完美搭配任何餐点，或单独享用的清爽饮品。</span><span class="lang-es">Café helado vietnamita tradicional con leche condensada, té tailandés, agua de coco fresca y batidos — el complemento perfecto para cualquier comida o un refrescante antojo por sí solo.</span></p>
               <span class="menu-card__featured"><span class="lang-en">Try: Try the Vietnamese coffee</span><span class="lang-zh">推荐：推荐越南咖啡</span><span class="lang-es">Pruebe: Pruebe el café vietnamita</span></span>
             </article>
@@ -1382,15 +1538,15 @@
           <div class="story-layout">
             <div class="story-copy">
               <p class="section__eyebrow"><span class="lang-en">Our Story</span><span class="lang-zh">我们的故事</span><span class="lang-es">Nuestra Historia</span></p>
-              <h2 class="section__title" id="story-title"><span class="lang-en">Ballwin's Hidden Gem for Vietnamese Pho</span><span class="lang-zh">Ballwin 的越南粉隐藏宝藏</span><span class="lang-es">La joya escondida de Ballwin para pho vietnamita</span></h2>
-              <p><span class="lang-en">Pho Vietnamese has been quietly earning its reputation on Clayton Road for five years. In a stretch of Ballwin known mostly for chain restaurants, it's the independent kitchen that locals seek out when they want the real thing — traditional Vietnamese cooking with no shortcuts.</span><span class="lang-zh">Pho Vietnamese 在 Clayton Road 默默经营了五年，口碑越来越好。在 Ballwin 这段以连锁餐厅为主的路段，它是本地人想吃正宗越南菜时专程寻找的独立厨房——传统越南烹饪，绝不偷工减料。</span><span class="lang-es">Pho Vietnamese ha estado ganando silenciosamente su reputación en Clayton Road durante cinco años. En un tramo de Ballwin conocido principalmente por restaurantes de cadena, es la cocina independiente que los locales buscan cuando quieren algo auténtico — cocina vietnamita tradicional sin atajos.</span></p>
-              <p><span class="lang-en">The pho broth is the foundation — simmered for hours with beef bones and traditional spices, served exactly the way it should be. The banh mi is built on fresh-baked baguettes with house-made pate, and the rice plates come with portions that could easily feed two. Regulars say the quality hasn't changed since day one.</span><span class="lang-zh">牛骨汤底是根基——用牛骨和传统香料慢炖数小时，按最正宗的方式上桌。越式法棍用新鲜烤制的面包搭配自制肉酱，饭类分量大到两个人分都够。老客说品质从开店第一天起就没变过。</span><span class="lang-es">El caldo de pho es la base — cocido a fuego lento durante horas con huesos de res y especias tradicionales, servido exactamente como debe ser. El bánh mì se prepara con baguettes recién horneados y paté de la casa, y los platos de arroz vienen con porciones que fácilmente alimentan a dos. Los clientes frecuentes dicen que la calidad no ha cambiado desde el primer día.</span></p>
-              <p><span class="lang-en">For Ballwin families who've found it, Pho Vietnamese is the go-to Vietnamese kitchen in West County — the kind of place where you bring friends when you want to show them something good. Open Tuesday through Sunday.</span><span class="lang-zh">对于发现这家店的 Ballwin 家庭来说，Pho Vietnamese 是 West County 的首选越南厨房——是那种你想带朋友去吃好东西时会选的店。周二至周日营业。</span><span class="lang-es">Para las familias de Ballwin que lo han descubierto, Pho Vietnamese es la cocina vietnamita de referencia en West County — el tipo de lugar al que llevas amigos cuando quieres mostrarles algo bueno. Abierto de martes a domingo.</span></p>
+              <h2 class="section__title" id="story-title"><span class="lang-en">Ballwin&#x27;s Hidden Gem for Vietnamese Pho</span><span class="lang-zh">Ballwin 的越南粉隐藏宝藏</span><span class="lang-es">La joya escondida de Ballwin para pho vietnamita</span></h2>
+              <p><span class="lang-en">Pho Vietnamese has been quietly earning its reputation on Clayton Road for five years. In a stretch of Ballwin known mostly for chain restaurants, it&#x27;s the independent kitchen that locals seek out when they want the real thing — traditional Vietnamese cooking with no shortcuts.</span><span class="lang-zh">Pho Vietnamese 在 Clayton Road 默默经营了五年，口碑越来越好。在 Ballwin 这段以连锁餐厅为主的路段，它是本地人想吃正宗越南菜时专程寻找的独立厨房——传统越南烹饪，绝不偷工减料。</span><span class="lang-es">Pho Vietnamese ha estado ganando silenciosamente su reputación en Clayton Road durante cinco años. En un tramo de Ballwin conocido principalmente por restaurantes de cadena, es la cocina independiente que los locales buscan cuando quieren algo auténtico — cocina vietnamita tradicional sin atajos.</span></p>
+              <p><span class="lang-en">The pho broth is the foundation — simmered for hours with beef bones and traditional spices, served exactly the way it should be. The banh mi is built on fresh-baked baguettes with house-made pate, and the rice plates come with portions that could easily feed two. Regulars say the quality hasn&#x27;t changed since day one.</span><span class="lang-zh">牛骨汤底是根基——用牛骨和传统香料慢炖数小时，按最正宗的方式上桌。越式法棍用新鲜烤制的面包搭配自制肉酱，饭类分量大到两个人分都够。老客说品质从开店第一天起就没变过。</span><span class="lang-es">El caldo de pho es la base — cocido a fuego lento durante horas con huesos de res y especias tradicionales, servido exactamente como debe ser. El bánh mì se prepara con baguettes recién horneados y paté de la casa, y los platos de arroz vienen con porciones que fácilmente alimentan a dos. Los clientes frecuentes dicen que la calidad no ha cambiado desde el primer día.</span></p>
+              <p><span class="lang-en">For Ballwin families who&#x27;ve found it, Pho Vietnamese is the go-to Vietnamese kitchen in West County — the kind of place where you bring friends when you want to show them something good. Open Tuesday through Sunday.</span><span class="lang-zh">对于发现这家店的 Ballwin 家庭来说，Pho Vietnamese 是 West County 的首选越南厨房——是那种你想带朋友去吃好东西时会选的店。周二至周日营业。</span><span class="lang-es">Para las familias de Ballwin que lo han descubierto, Pho Vietnamese es la cocina vietnamita de referencia en West County — el tipo de lugar al que llevas amigos cuando quieres mostrarles algo bueno. Abierto de martes a domingo.</span></p>
             </div>
             <aside class="signature-card" aria-label="Signature dish highlight">
               <span class="signature-card__badge"><span class="lang-en">5 Years Serving Ballwin</span><span class="lang-zh">扎根Ballwin 5年</span><span class="lang-es">5 Años sirviendo a Ballwin</span></span>
               <blockquote>
-                <span class="lang-en">The pho broth is rich and flavorful — you can tell it's been simmered for hours. Best Vietnamese food I've found in West County.</span><span class="lang-zh">牛肉粉的汤底浓郁鲜美——一口就知道炖了好几个小时。West County 我找到的最好越南菜。</span><span class="lang-es">El caldo de pho es rico y lleno de sabor — se nota que se cocinó durante horas. La mejor comida vietnamita que he encontrado en West County.</span>
+                <span class="lang-en">The pho broth is rich and flavorful — you can tell it&#x27;s been simmered for hours. Best Vietnamese food I&#x27;ve found in West County.</span><span class="lang-zh">牛肉粉的汤底浓郁鲜美——一口就知道炖了好几个小时。West County 我找到的最好越南菜。</span><span class="lang-es">El caldo de pho es rico y lleno de sabor — se nota que se cocinó durante horas. La mejor comida vietnamita que he encontrado en West County.</span>
                 <cite><span class="lang-en">House Pho</span><span class="lang-zh">招牌牛肉粉</span><span class="lang-es">Pho de la casa</span></cite>
               </blockquote>
             </aside>
@@ -1416,7 +1572,7 @@
           <div class="reviews-grid">
             <article class="review-card">
               <div class="review-card__stars" aria-label="Five star rating">★★★★★</div>
-              <blockquote><span class="lang-en">The pho broth is rich and flavorful — you can tell it's been simmered for hours. Best Vietnamese food I've found in West County.</span><span class="lang-zh">牛肉粉的汤底浓郁鲜美——一口就知道炖了好几个小时。West County 我找到的最好越南菜。</span><span class="lang-es">El caldo de pho es rico y lleno de sabor — se nota que se cocinó durante horas. La mejor comida vietnamita que he encontrado en West County.</span></blockquote>
+              <blockquote><span class="lang-en">The pho broth is rich and flavorful — you can tell it&#x27;s been simmered for hours. Best Vietnamese food I&#x27;ve found in West County.</span><span class="lang-zh">牛肉粉的汤底浓郁鲜美——一口就知道炖了好几个小时。West County 我找到的最好越南菜。</span><span class="lang-es">El caldo de pho es rico y lleno de sabor — se nota que se cocinó durante horas. La mejor comida vietnamita que he encontrado en West County.</span></blockquote>
               <p class="review-card__name">Yelp Reviewer</p>
             </article>
             <article class="review-card">
@@ -1511,7 +1667,7 @@
               <p class="contact-address">📍 15480 Clayton Rd, Ballwin, MO 63011</p>
               <div class="map-wrap">
                 <iframe
-                  src="https://maps.google.com/maps?q=Pho+Vietnamese+15480+Clayton+Rd+Ballwin+MO+63011&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                  src="https://maps.google.com/maps?q=Pho+Vietnamese+15480+Clayton+Rd+Ballwin+MO+63011&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
                   title="Map showing Pho Vietnamese at 15480 Clayton Rd, Ballwin, MO 63011"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -1519,7 +1675,7 @@
                 </iframe>
               </div>
               <div class="map-actions">
-                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
+                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener"><span class="lang-en">Get Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span></a>
                 <a class="link-arrow" href="#menu-highlights"><span class="lang-en">View Full Menu</span><span class="lang-zh">查看完整菜单</span><span class="lang-es">Ver menú completo</span></a>
               </div>
             </article>
@@ -1608,7 +1764,7 @@
       <span class="mobile-call-bar__number">(636) 220-3688</span>
     </span>
   </a>
-  <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener">
+  <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=15480+Clayton+Rd+Ballwin+MO+63011" target="_blank" rel="noopener">
     <span class="mobile-call-bar__icon">📍</span>
     <span class="mobile-call-bar__label"><span class="lang-en">Directions</span><span class="lang-zh">导航</span><span class="lang-es">Cómo llegar</span></span>
   </a>
@@ -1643,6 +1799,7 @@
       });
     })();
   </script>
+<p class="illustrative-note">Photos on this page are illustrative and do not show this business.</p>
 <script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "10:00 AM – 8:30 PM", "open": 600, "close": 1230}, {"raw": "Closed"}, {"raw": "10:00 AM – 9:00 PM", "open": 600, "close": 1260}, {"raw": "10:00 AM – 9:00 PM", "open": 600, "close": 1260}, {"raw": "10:00 AM – 9:00 PM", "open": 600, "close": 1260}, {"raw": "10:00 AM – 9:30 PM", "open": 600, "close": 1290}, {"raw": "10:00 AM – 9:30 PM", "open": 600, "close": 1290}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
 <script id="open-status">
 /* open_status.js — injected by scripts/enhance_html.py together with

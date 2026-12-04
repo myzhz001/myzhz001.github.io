@@ -3,19 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Green Lawn STL | Lawn Care & Landscaping Ballwin, MO · (314) 555-0192</title>
-  <meta name="description" content="West County's trusted lawn care crew. Mowing, mulching, spring & fall cleanups, shrub trimming. Free quotes — call today.">
+  <title>Green Lawn STL | Lawn Care &amp; Landscaping Ballwin, MO · (314) 555-0192</title>
+  <meta name="description" content="West County&#x27;s trusted lawn care crew. Mowing, mulching, spring &amp; fall cleanups, shrub trimming. Free quotes — call today.">
   <meta name="theme-color" content="#1E4D35" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1E4D35" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Green Lawn STL | Lawn Care & Landscaping Ballwin, MO">
-  <meta property="og:description" content="West County's trusted lawn care crew. Mowing, mulching, spring & fall cleanups, shrub trimming. Free quotes — call today.">
+  <meta property="og:title" content="Green Lawn STL | Lawn Care &amp; Landscaping Ballwin, MO">
+  <meta property="og:description" content="West County&#x27;s trusted lawn care crew. Mowing, mulching, spring &amp; fall cleanups, shrub trimming. Free quotes — call today.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/green-lawn-stl/">
   <meta property="og:image" content="../photos/lawn-hero-001.jpg">
   <link rel="canonical" href="https://myzhz001.github.io/green-lawn-stl/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Theme 1: Crimson Heritage (default) ── */
     :root, [data-theme="crimson-heritage"] {
@@ -549,6 +546,12 @@
   .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
 }
 
+/* Generated pictures (scripts/enhance_html.py adds the element when any photo has origin: generated). */
+.illustrative-note {
+  margin: 0; padding: 12px 16px 20px; text-align: center; opacity: 0.75;
+  font: 400 12px/1.4 system-ui, sans-serif;
+}
+
 /* Fictional demo sites (scripts/enhance_html.py adds the element). Fixed height so the
    sticky header can sit directly under it instead of behind it. */
 .sample-banner {
@@ -569,8 +572,8 @@ body:has(> .sample-banner) .theme-switcher { top: 112px; }   /* 78px + banner */
 /* Owned composable design system. Recipes change visual grammar without changing facts. */
 
 :root {
-  --ds-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-  --ds-body: "Avenir Next", Avenir, "Gill Sans", sans-serif;
+  --ds-display: "Iowan Old Style", Lora, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ds-body: "Avenir Next", Avenir, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-mono: "SFMono-Regular", Menlo, Monaco, monospace;
   --ds-radius: 12px;
   --ds-rule: color-mix(in srgb, currentColor 18%, transparent);
@@ -586,10 +589,11 @@ body, .site-shell { max-width: 100vw; font-family: var(--ds-body); overflow-x: c
 :where(p, li, .hero__tagline, .section__intro) { text-wrap: pretty; }
 :where(a, button):focus-visible { outline: 3px solid var(--color-accent, #C9A84C); outline-offset: 4px; }
 :where(.service-card, .menu-card, .review-card, .contact-card) { border-radius: var(--ds-radius); }
+.map-fallback { display: grid; min-height: 180px; place-items: center; padding: 28px; border: 1px dashed var(--ds-rule); text-align: center; color: color-mix(in srgb, currentColor 68%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); }
 
 /* Recipe: editorial food culture, not a generic restaurant card grid. */
 html[data-recipe="editorial-feast"] {
-  --ds-display: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --ds-display: "Iowan Old Style", Baskerville, Lora, "Times New Roman", serif;
   --ds-radius: 8px;
 }
 html[data-recipe="editorial-feast"] :where(.menu-card, .review-card) {
@@ -600,7 +604,7 @@ html[data-recipe="editorial-feast"] .section__eyebrow { letter-spacing: .22em; }
 
 /* Recipe: sharp urban market language. */
 html[data-recipe="market-modern"] {
-  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-radius: 2px;
 }
 html[data-recipe="market-modern"] :where(.hero__title, .section__title) {
@@ -619,7 +623,7 @@ html[data-recipe="quiet-luxe"] :where(.service-card, .review-card) {
 html[data-recipe="quiet-luxe"] .hero__content { max-width: 720px; }
 
 html[data-recipe="atelier-soft"] {
-  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-radius: 14px;
 }
 html[data-recipe="atelier-soft"] :where(.service-card, .review-card) {
@@ -629,7 +633,7 @@ html[data-recipe="atelier-soft"] .section__eyebrow::before { content: "№ "; fo
 
 /* Trade recipes emphasize evidence and work, not glossy startup styling. */
 html[data-recipe="trade-cinematic"] {
-  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", "Source Sans 3", sans-serif;
   --ds-radius: 4px;
 }
 html[data-recipe="trade-cinematic"] :where(.hero__title, .section__title) {
@@ -664,9 +668,9 @@ html[data-recipe="field-ledger"] .service-card__body::before {
   .site-nav__mark { flex: 0 0 auto; }
   .site-nav__name { font-size: clamp(.88rem, 4.2vw, 1.08rem); }
   .site-nav__actions { flex: 0 0 132px; width: 132px; min-width: 0; gap: 4px; }
-  .lang-switcher { display: flex; width: 132px; max-width: 132px; overflow: hidden; scrollbar-width: none; }
+  .lang-switcher { display: flex; width: 132px; max-width: 132px; gap: 2px; overflow: hidden; scrollbar-width: none; }
   .lang-switcher::-webkit-scrollbar { display: none; }
-  .lang-btn { flex: 1 1 28px; min-width: 28px; padding-inline: 2px; font-size: .68rem; }
+  .lang-btn { flex: 1 1 26px; min-width: 26px; padding-inline: 1px; font-size: .66rem; }
   .hero__content { max-width: calc(100vw - 32px); }
   .hero__title { font-size: clamp(2.35rem, 12vw, 4.4rem); overflow-wrap: anywhere; }
   .hero__tagline { width: 100%; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 5.2vw, 1.42rem); overflow-wrap: anywhere; }
@@ -680,6 +684,26 @@ html[data-recipe="field-ledger"] .service-card__body::before {
   .section-jump-nav__link { flex: 0 0 auto; }
 }
 
+@media (max-width: 430px) {
+  .hero__badges { width: 100% !important; grid-template-columns: minmax(0, 1fr); }
+  .hero__badges .pill { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+</style>
+<style id="fonts-shared">
+/* Bundled OFL-1.1 fonts (fonts/README.md). Only downloaded when a system font earlier in the stack is missing. */
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 </style>
 </head>
 <body>
@@ -706,10 +730,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
     </nav>
 
     <header class="hero" id="top" role="banner" aria-label="Professional lawn care and landscaping in Ballwin, MO">
-      <img src="../photos/lawn-hero-001.jpg" alt="Professional lawn care and landscaping in Ballwin, MO" class="sr-only" aria-hidden="true" srcset="../photos/lawn-hero-001-480.webp 480w" sizes="1px">
+      <img src="../photos/lawn-hero-001.jpg" alt="Professional lawn care and landscaping in Ballwin, MO (illustrative image)" class="sr-only" aria-hidden="true" data-origin="generated" srcset="../photos/lawn-hero-001-480.webp 480w" sizes="1px">
       <div class="container">
         <div class="hero__content">
-          <p class="hero__kicker"><span class="lang-en">Ballwin's Neighborhood Lawn Crew</span><span class="lang-zh">Ballwin 社区草坪团队</span><span class="lang-es">El equipo de jardines del vecindario en Ballwin</span><span class="lang-vi"></span></p>
+          <p class="hero__kicker"><span class="lang-en">Ballwin&#x27;s Neighborhood Lawn Crew</span><span class="lang-zh">Ballwin 社区草坪团队</span><span class="lang-es">El equipo de jardines del vecindario en Ballwin</span><span class="lang-vi"></span></p>
           <h1 class="hero__title">Green Lawn STL</h1>
           <p class="hero__tagline">
             <span class="lang-en">Clean Lawns, Happy Neighbors — Every Week</span>
@@ -731,7 +755,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:3145550192"><span class="lang-en">📞 Call for Free Quote</span><span class="lang-zh">📞 致电获取免费估价</span><span class="lang-es">📞 Llame para una cotización gratuita</span><span class="lang-vi">📞 Gọi Báo Giá Miễn Phí</span></a>
-            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
+            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
           </div>
           <p class="hero__phone-display"><a href="tel:3145550192">(314) 555-0192</a></p>
         </div>
@@ -785,11 +809,11 @@ html[data-recipe="field-ledger"] .service-card__body::before {
           </div>
           <div class="services-grid">
             <article class="service-card">
-              <img class="service-card__image" src="../photos/lawn-mowing-001.jpg" alt="Worker actively mowing a residential front lawn on a sunny day" loading="lazy" decoding="async" srcset="../photos/lawn-mowing-001-480.webp 480w, ../photos/lawn-mowing-001-800.webp 800w, ../photos/lawn-mowing-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/lawn-mowing-001.jpg" alt="Worker actively mowing a residential front lawn on a sunny day (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/lawn-mowing-001-480.webp 480w, ../photos/lawn-mowing-001-800.webp 800w, ../photos/lawn-mowing-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="service-card__badge"><span class="lang-en">⭐ Most Popular</span><span class="lang-zh">⭐ 最受欢迎</span><span class="lang-es">⭐ Más popular</span><span class="lang-vi"></span></span>
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Lawn Mowing & Maintenance</span>
+                  <span class="lang-en">Lawn Mowing &amp; Maintenance</span>
                   <span class="lang-zh">草坪割草与养护</span>
                   <span class="lang-es">Corte y mantenimiento de césped</span>
                   <span class="lang-vi"></span>
@@ -804,10 +828,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/lawn-mulching-001.jpg" alt="Landscaper spreading mulch and edging a garden bed at a residential home" loading="lazy" decoding="async" srcset="../photos/lawn-mulching-001-480.webp 480w, ../photos/lawn-mulching-001-800.webp 800w, ../photos/lawn-mulching-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/lawn-mulching-001.jpg" alt="Landscaper spreading mulch and edging a garden bed at a residential home (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/lawn-mulching-001-480.webp 480w, ../photos/lawn-mulching-001-800.webp 800w, ../photos/lawn-mulching-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Mulching & Bed Work</span>
+                  <span class="lang-en">Mulching &amp; Bed Work</span>
                   <span class="lang-zh">覆盖物铺设与花圃整理</span>
                   <span class="lang-es">Cobertura de mantillo y trabajos en canteros</span>
                   <span class="lang-vi"></span>
@@ -822,10 +846,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/lawn-fall-cleanup-001.jpg" alt="Crew member raking and bagging fall leaves in a residential backyard" loading="lazy" decoding="async" srcset="../photos/lawn-fall-cleanup-001-480.webp 480w, ../photos/lawn-fall-cleanup-001-800.webp 800w, ../photos/lawn-fall-cleanup-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/lawn-fall-cleanup-001.jpg" alt="Crew member raking and bagging fall leaves in a residential backyard (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/lawn-fall-cleanup-001-480.webp 480w, ../photos/lawn-fall-cleanup-001-800.webp 800w, ../photos/lawn-fall-cleanup-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Spring & Fall Cleanup</span>
+                  <span class="lang-en">Spring &amp; Fall Cleanup</span>
                   <span class="lang-zh">春秋季清洁</span>
                   <span class="lang-es">Limpieza de primavera y otoño</span>
                   <span class="lang-vi"></span>
@@ -840,10 +864,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/lawn-shrub-trimming-001.jpg" alt="Arborist trimming overgrown shrubs with shears at a suburban home" loading="lazy" decoding="async" srcset="../photos/lawn-shrub-trimming-001-480.webp 480w, ../photos/lawn-shrub-trimming-001-800.webp 800w, ../photos/lawn-shrub-trimming-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/lawn-shrub-trimming-001.jpg" alt="Arborist trimming overgrown shrubs with shears at a suburban home (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/lawn-shrub-trimming-001-480.webp 480w, ../photos/lawn-shrub-trimming-001-800.webp 800w, ../photos/lawn-shrub-trimming-001-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Tree & Shrub Trimming</span>
+                  <span class="lang-en">Tree &amp; Shrub Trimming</span>
                   <span class="lang-zh">树木与灌木修剪</span>
                   <span class="lang-es">Poda de árboles y arbustos</span>
                   <span class="lang-vi"></span>
@@ -864,7 +888,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
       <!-- Booking strip -->
       <aside class="book-strip" aria-label="Ready to book">
         <div class="container book-strip__inner">
-          <p class="book-strip__text"><span class="lang-en">Ready for a lawn you're proud of? Get a free, no-obligation quote — we respond same day.</span><span class="lang-zh">想要一片令您骄傲的草坪？立即获取免费估价，当天回复。</span><span class="lang-es">¿Listo para un jardín del que estar orgulloso? Solicite una cotización gratuita — respondemos el mismo día.</span><span class="lang-vi"></span></p>
+          <p class="book-strip__text"><span class="lang-en">Ready for a lawn you&#x27;re proud of? Get a free, no-obligation quote — we respond same day.</span><span class="lang-zh">想要一片令您骄傲的草坪？立即获取免费估价，当天回复。</span><span class="lang-es">¿Listo para un jardín del que estar orgulloso? Solicite una cotización gratuita — respondemos el mismo día.</span><span class="lang-vi"></span></p>
           <a class="book-strip__phone" href="tel:3145550192">(314) 555-0192</a>
           <a class="button button--light" href="tel:3145550192"><span class="lang-en">📞 Call for Free Quote</span><span class="lang-zh">📞 致电获取免费估价</span><span class="lang-es">📞 Llame para una cotización gratuita</span><span class="lang-vi">📞 Gọi Báo Giá Miễn Phí</span></a>
         </div>
@@ -884,8 +908,8 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </h2>
               <div class="lang-en">
                 <p>Carlos started Green Lawn STL after years of helping neighbors maintain their yards in Ballwin. What began as weekend jobs for friends turned into a full crew serving over 80 regular clients across Ballwin, Chesterfield, and Manchester.</p>
-                <p>We show up every week on schedule, use commercial-grade equipment, and leave every yard cleaner than we found it. No ghosting, no excuses. Our clients stay with us year after year because they know we'll be there when we say.</p>
-                <p>Spring cleanups, fall leaf removal, mulching, and shrub trimming available. Free quotes for new properties. If your lawn needs attention, we'll take care of it — and the neighbors will notice.</p>
+                <p>We show up every week on schedule, use commercial-grade equipment, and leave every yard cleaner than we found it. No ghosting, no excuses. Our clients stay with us year after year because they know we&#x27;ll be there when we say.</p>
+                <p>Spring cleanups, fall leaf removal, mulching, and shrub trimming available. Free quotes for new properties. If your lawn needs attention, we&#x27;ll take care of it — and the neighbors will notice.</p>
               </div>
               <div class="lang-zh">
                 <p>Carlos 创立了 Green Lawn STL，此前多年他一直帮助 Ballwin 的邻居打理院子。从周末帮朋友干活开始，如今已发展为服务 Ballwin、Chesterfield 和 Manchester 80 余位固定客户的专业团队。</p>
@@ -948,7 +972,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
             <article class="review-card">
               <div class="review-card__stars" aria-label="5 star review">★★★★★</div>
               <blockquote>
-                <span class="lang-en">Carlos and his crew have been doing our lawn for three years. They're here every Tuesday morning without fail. The yard always looks great and they clean up perfectly. Best investment we've made.</span>
+                <span class="lang-en">Carlos and his crew have been doing our lawn for three years. They&#x27;re here every Tuesday morning without fail. The yard always looks great and they clean up perfectly. Best investment we&#x27;ve made.</span>
                 <span class="lang-zh">Carlos 和他的团队已经帮我们打理草坪三年了。每周二早上准时到场，从不爽约。院子每次都打理得漂漂亮亮，清洁也做得很彻底。这是我们做过最值的投资。</span>
                 <span class="lang-es">Carlos y su equipo han estado haciendo nuestro jardín durante tres años. Están aquí cada martes por la mañana sin falta. El jardín siempre luce estupendo y limpian a la perfección. La mejor inversión que hemos hecho.</span>
                 <span class="lang-vi"></span>
@@ -968,7 +992,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
             <article class="review-card">
               <div class="review-card__stars" aria-label="5 star review">★★★★★</div>
               <blockquote>
-                <span class="lang-en">Very fair pricing and they always let you know if they're running behind. The mulching job they did in our front beds was immaculate — clean edges, consistent depth. I've recommended them to six neighbors.</span>
+                <span class="lang-en">Very fair pricing and they always let you know if they&#x27;re running behind. The mulching job they did in our front beds was immaculate — clean edges, consistent depth. I&#x27;ve recommended them to six neighbors.</span>
                 <span class="lang-zh">价格非常合理，如果有延误他们会提前通知您。他们在我家前院花圃做的覆盖物铺设简直无懈可击——边缘整齐，厚度均匀。我已经向六位邻居推荐了他们。</span>
                 <span class="lang-es">Precios muy justos y siempre avisan si van a llegar tarde. El trabajo de mulching que hicieron en nuestros canteros delanteros fue impecable — bordes limpios, profundidad uniforme. Los he recomendado a seis vecinos.</span>
                 <span class="lang-vi"></span>
@@ -1018,7 +1042,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
                 <span class="lang-zh">今日营业：</span>
                 <span class="lang-es">Hoy:</span>
                 <span class="lang-vi">Hôm Nay:</span>
-                7:00 am – 6:00 pm
+                <span data-today-hours>7:00 am – 6:00 pm</span>
               </p>
               <table class="hours-table" aria-label="Weekly business hours">
                 <tbody>
@@ -1059,7 +1083,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               <p class="contact-address">📍 1847 Clarkson Rd, Ballwin, MO 63021</p>
               <div class="map-wrap">
                 <iframe
-                  src="https://maps.google.com/maps?q=1847+Clarkson+Rd+Ballwin+MO+63021&output=embed&z=15"
+                  src="https://maps.google.com/maps?q=1847+Clarkson+Rd+Ballwin+MO+63021&amp;output=embed&amp;z=15"
                   title="Map showing Green Lawn STL at 1847 Clarkson Rd, Ballwin, MO 63021"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -1067,7 +1091,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
                 </iframe>
               </div>
               <div class="map-actions">
-                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
+                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
               </div>
             </article>
           </div>
@@ -1103,7 +1127,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
         <span class="mobile-call-bar__number">(314) 555-0192</span>
       </span>
     </a>
-    <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener">
+    <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1847+Clarkson+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener">
       <span class="mobile-call-bar__icon">📍</span>
       <span class="mobile-call-bar__label"><span class="lang-en">Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span><span class="lang-vi">Chỉ Đường</span></span>
     </a>
@@ -1160,5 +1184,74 @@ html[data-recipe="field-ledger"] .service-card__body::before {
       });
     })();
   </script>
+<p class="illustrative-note">Photos on this page are illustrative and do not show this business.</p>
+<script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "Closed"}, {"raw": "7:00 am – 6:00 pm", "open": 420, "close": 1080}, {"raw": "7:00 am – 6:00 pm", "open": 420, "close": 1080}, {"raw": "7:00 am – 6:00 pm", "open": 420, "close": 1080}, {"raw": "7:00 am – 6:00 pm", "open": 420, "close": 1080}, {"raw": "7:00 am – 6:00 pm", "open": 420, "close": 1080}, {"raw": "7:00 am – 2:00 pm", "open": 420, "close": 840}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
+<script id="open-status">
+/* open_status.js — injected by scripts/enhance_html.py together with
+   a JSON data block (element id: open-status-data).
+
+   Replaces the build-time "Open Now" text and "Today: …" hours with values computed
+   when the page is viewed, in the shop's own time zone. If today's hours are not in
+   the data, the status element is removed: the page then makes no claim. */
+(function () {
+  var holder = document.getElementById("open-status-data");
+  if (!holder) return;
+  var cfg;
+  try { cfg = JSON.parse(holder.textContent); } catch (e) { cfg = null; }
+  var statusEls = document.querySelectorAll("[data-open-status]");
+  var todayEls = document.querySelectorAll("[data-today-hours]");
+
+  function removeStatus() {
+    statusEls.forEach(function (el) { el.remove(); });
+  }
+
+  var parts = null;
+  try {
+    if (cfg) {
+      parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: cfg.tz, weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+    }
+  } catch (e) { parts = null; }
+  if (!cfg || !parts) { removeStatus(); return; }
+
+  var get = function (type) {
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+    return "";
+  };
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var dayIndex = names.indexOf(get("weekday"));
+  var minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+  if (dayIndex < 0 || isNaN(minutes)) { removeStatus(); return; }
+
+  var today = cfg.days[dayIndex];
+  var yesterday = cfg.days[(dayIndex + 6) % 7];
+  if (!today) { removeStatus(); return; }
+
+  todayEls.forEach(function (el) { el.textContent = today.raw; });
+
+  function spansMidnight(day) { return day && day.open != null && day.close < day.open; }
+  var open = false;
+  if (today.open != null) {
+    open = spansMidnight(today) ? minutes >= today.open : (minutes >= today.open && minutes < today.close);
+  }
+  if (!open && spansMidnight(yesterday)) open = minutes < yesterday.close;
+
+  var text = open ? cfg.text.open : cfg.text.closed;
+  statusEls.forEach(function (el) {
+    el.classList.remove("status--open", "status--closed");
+    el.classList.add(open ? "status--open" : "status--closed");
+    el.textContent = "";
+    Object.keys(text).forEach(function (lang) {
+      // only languages this page can switch to; others would show next to the English
+      if (lang !== "en" && !document.querySelector('.lang-btn[data-lang="' + lang + '"]')) return;
+      var span = document.createElement("span");
+      span.className = "lang-" + lang;
+      span.textContent = text[lang];
+      el.appendChild(span);
+    });
+  });
+})();
+</script>
 </body>
 </html>

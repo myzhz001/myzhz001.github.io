@@ -4,18 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pro Plumbing STL | Plumber Ballwin, MO · (314) 555-0284</title>
-  <meta name="description" content="West County's trusted licensed plumber. Drain clearing, water heater service, fixture replacement, and emergency plumbing. Free estimates — call anytime.">
+  <meta name="description" content="West County&#x27;s trusted licensed plumber. Drain clearing, water heater service, fixture replacement, and emergency plumbing. Free estimates — call anytime.">
   <meta name="theme-color" content="#1B2A4A" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1B2A4A" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Pro Plumbing STL | Plumber Ballwin, MO">
-  <meta property="og:description" content="West County's trusted licensed plumber. Drain clearing, water heater service, fixture replacement, and emergency plumbing. Free estimates — call anytime.">
+  <meta property="og:description" content="West County&#x27;s trusted licensed plumber. Drain clearing, water heater service, fixture replacement, and emergency plumbing. Free estimates — call anytime.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myzhz001.github.io/pro-plumbing-stl/">
   <meta property="og:image" content="../photos/plumbing-hero-001.jpg">
   <link rel="canonical" href="https://myzhz001.github.io/pro-plumbing-stl/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Theme 1: Crimson Heritage (default) ── */
     :root, [data-theme="crimson-heritage"] {
@@ -549,6 +546,12 @@
   .site-nav__actions > .site-nav__phone, .site-nav__actions > .button { display: none; }
 }
 
+/* Generated pictures (scripts/enhance_html.py adds the element when any photo has origin: generated). */
+.illustrative-note {
+  margin: 0; padding: 12px 16px 20px; text-align: center; opacity: 0.75;
+  font: 400 12px/1.4 system-ui, sans-serif;
+}
+
 /* Fictional demo sites (scripts/enhance_html.py adds the element). Fixed height so the
    sticky header can sit directly under it instead of behind it. */
 .sample-banner {
@@ -569,8 +572,8 @@ body:has(> .sample-banner) .theme-switcher { top: 112px; }   /* 78px + banner */
 /* Owned composable design system. Recipes change visual grammar without changing facts. */
 
 :root {
-  --ds-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
-  --ds-body: "Avenir Next", Avenir, "Gill Sans", sans-serif;
+  --ds-display: "Iowan Old Style", Lora, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --ds-body: "Avenir Next", Avenir, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-mono: "SFMono-Regular", Menlo, Monaco, monospace;
   --ds-radius: 12px;
   --ds-rule: color-mix(in srgb, currentColor 18%, transparent);
@@ -586,10 +589,11 @@ body, .site-shell { max-width: 100vw; font-family: var(--ds-body); overflow-x: c
 :where(p, li, .hero__tagline, .section__intro) { text-wrap: pretty; }
 :where(a, button):focus-visible { outline: 3px solid var(--color-accent, #C9A84C); outline-offset: 4px; }
 :where(.service-card, .menu-card, .review-card, .contact-card) { border-radius: var(--ds-radius); }
+.map-fallback { display: grid; min-height: 180px; place-items: center; padding: 28px; border: 1px dashed var(--ds-rule); text-align: center; color: color-mix(in srgb, currentColor 68%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); }
 
 /* Recipe: editorial food culture, not a generic restaurant card grid. */
 html[data-recipe="editorial-feast"] {
-  --ds-display: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --ds-display: "Iowan Old Style", Baskerville, Lora, "Times New Roman", serif;
   --ds-radius: 8px;
 }
 html[data-recipe="editorial-feast"] :where(.menu-card, .review-card) {
@@ -600,7 +604,7 @@ html[data-recipe="editorial-feast"] .section__eyebrow { letter-spacing: .22em; }
 
 /* Recipe: sharp urban market language. */
 html[data-recipe="market-modern"] {
-  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-radius: 2px;
 }
 html[data-recipe="market-modern"] :where(.hero__title, .section__title) {
@@ -619,7 +623,7 @@ html[data-recipe="quiet-luxe"] :where(.service-card, .review-card) {
 html[data-recipe="quiet-luxe"] .hero__content { max-width: 720px; }
 
 html[data-recipe="atelier-soft"] {
-  --ds-display: "Avenir Next", Futura, "Gill Sans", sans-serif;
+  --ds-display: "Avenir Next", Futura, "Source Sans 3", "Gill Sans", sans-serif;
   --ds-radius: 14px;
 }
 html[data-recipe="atelier-soft"] :where(.service-card, .review-card) {
@@ -629,7 +633,7 @@ html[data-recipe="atelier-soft"] .section__eyebrow::before { content: "№ "; fo
 
 /* Trade recipes emphasize evidence and work, not glossy startup styling. */
 html[data-recipe="trade-cinematic"] {
-  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --ds-display: Futura, "Avenir Next Condensed", "Arial Narrow", "Source Sans 3", sans-serif;
   --ds-radius: 4px;
 }
 html[data-recipe="trade-cinematic"] :where(.hero__title, .section__title) {
@@ -664,9 +668,9 @@ html[data-recipe="field-ledger"] .service-card__body::before {
   .site-nav__mark { flex: 0 0 auto; }
   .site-nav__name { font-size: clamp(.88rem, 4.2vw, 1.08rem); }
   .site-nav__actions { flex: 0 0 132px; width: 132px; min-width: 0; gap: 4px; }
-  .lang-switcher { display: flex; width: 132px; max-width: 132px; overflow: hidden; scrollbar-width: none; }
+  .lang-switcher { display: flex; width: 132px; max-width: 132px; gap: 2px; overflow: hidden; scrollbar-width: none; }
   .lang-switcher::-webkit-scrollbar { display: none; }
-  .lang-btn { flex: 1 1 28px; min-width: 28px; padding-inline: 2px; font-size: .68rem; }
+  .lang-btn { flex: 1 1 26px; min-width: 26px; padding-inline: 1px; font-size: .66rem; }
   .hero__content { max-width: calc(100vw - 32px); }
   .hero__title { font-size: clamp(2.35rem, 12vw, 4.4rem); overflow-wrap: anywhere; }
   .hero__tagline { width: 100%; max-width: 100%; white-space: normal; font-size: clamp(1.08rem, 5.2vw, 1.42rem); overflow-wrap: anywhere; }
@@ -680,6 +684,26 @@ html[data-recipe="field-ledger"] .service-card__body::before {
   .section-jump-nav__link { flex: 0 0 auto; }
 }
 
+@media (max-width: 430px) {
+  .hero__badges { width: 100% !important; grid-template-columns: minmax(0, 1fr); }
+  .hero__badges .pill { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+</style>
+<style id="fonts-shared">
+/* Bundled OFL-1.1 fonts (fonts/README.md). Only downloaded when a system font earlier in the stack is missing. */
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-vietnamese-wght-italic.woff2") format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-ext-wght-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 </style>
 </head>
 <body>
@@ -706,10 +730,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
     </nav>
 
     <header class="hero" id="top" role="banner" aria-label="Licensed plumber serving Ballwin and West County, MO">
-      <img src="../photos/plumbing-hero-001.jpg" alt="Licensed plumber serving Ballwin and West County, MO" class="sr-only" aria-hidden="true" srcset="../photos/plumbing-hero-001-480.webp 480w" sizes="1px">
+      <img src="../photos/plumbing-hero-001.jpg" alt="Licensed plumber serving Ballwin and West County, MO (illustrative image)" class="sr-only" aria-hidden="true" data-origin="generated" srcset="../photos/plumbing-hero-001-480.webp 480w" sizes="1px">
       <div class="container">
         <div class="hero__content">
-          <p class="hero__kicker"><span class="lang-en">West County's Go-To Plumber</span><span class="lang-zh">西县首选持牌水管工</span><span class="lang-es">El plomero preferido de West County</span><span class="lang-vi"></span></p>
+          <p class="hero__kicker"><span class="lang-en">West County&#x27;s Go-To Plumber</span><span class="lang-zh">西县首选持牌水管工</span><span class="lang-es">El plomero preferido de West County</span><span class="lang-vi"></span></p>
           <h1 class="hero__title">Pro Plumbing STL</h1>
           <p class="hero__tagline">
             <span class="lang-en">Fast, Fair, Licensed — Plumbing Done Right</span>
@@ -723,7 +747,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
             <span class="pill pill--open"><span class="lang-en">Now Booking</span><span class="lang-zh">现正接受预约</span><span class="lang-es">Agenda abierta</span><span class="lang-vi">Đang Nhận Đặt Lịch</span></span>
             <span class="pill"><span class="lang-en">⭐ 4.8 Google Rating</span><span class="lang-zh">⭐ Google 评分 4.8</span><span class="lang-es">⭐ Calificación 4.8 en Google</span><span class="lang-vi"></span></span>
             <span class="pill">
-              <span class="lang-en">Licensed & Insured</span>
+              <span class="lang-en">Licensed &amp; Insured</span>
               <span class="lang-zh">持牌且已投保</span>
               <span class="lang-es">Con licencia y asegurado</span>
               <span class="lang-vi"></span>
@@ -731,7 +755,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
           </div>
           <div class="hero__ctas" aria-label="Hero actions">
             <a class="button button--primary" href="tel:3145550284"><span class="lang-en">📞 Call for Free Quote</span><span class="lang-zh">📞 致电获取免费估价</span><span class="lang-es">📞 Llame para una cotización gratuita</span><span class="lang-vi">📞 Gọi Báo Giá Miễn Phí</span></a>
-            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
+            <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
           </div>
           <p class="hero__phone-display"><a href="tel:3145550284">(314) 555-0284</a></p>
         </div>
@@ -778,11 +802,11 @@ html[data-recipe="field-ledger"] .service-card__body::before {
           </div>
           <div class="services-grid">
             <article class="service-card">
-              <img class="service-card__image" src="../photos/plumbing-drain-001.jpg" alt="Plumber using a drain snake to clear a clog under a residential kitchen sink" loading="lazy" decoding="async" srcset="../photos/plumbing-drain-001-480.webp 480w, ../photos/plumbing-drain-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/plumbing-drain-001.jpg" alt="Plumber using a drain snake to clear a clog under a residential kitchen sink (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/plumbing-drain-001-480.webp 480w, ../photos/plumbing-drain-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <span class="service-card__badge"><span class="lang-en">⚡ Same Day</span><span class="lang-zh">⚡ 当天上门</span><span class="lang-es">⚡ Mismo día</span><span class="lang-vi"></span></span>
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Drain Clearing & Cleaning</span>
+                  <span class="lang-en">Drain Clearing &amp; Cleaning</span>
                   <span class="lang-zh">排水管疏通与清洁</span>
                   <span class="lang-es">Destapado y limpieza de desagüe</span>
                   <span class="lang-vi"></span>
@@ -797,10 +821,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/plumbing-water-heater-001.jpg" alt="Plumber connecting pipes on a new water heater in a residential utility room" loading="lazy" decoding="async" srcset="../photos/plumbing-water-heater-001-480.webp 480w, ../photos/plumbing-water-heater-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/plumbing-water-heater-001.jpg" alt="Plumber connecting pipes on a new water heater in a residential utility room (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/plumbing-water-heater-001-480.webp 480w, ../photos/plumbing-water-heater-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Water Heater Service & Replacement</span>
+                  <span class="lang-en">Water Heater Service &amp; Replacement</span>
                   <span class="lang-zh">热水器维修与更换</span>
                   <span class="lang-es">Servicio y reemplazo de calentador de agua</span>
                   <span class="lang-vi"></span>
@@ -815,10 +839,10 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/plumbing-fixture-001.jpg" alt="Plumber replacing a faucet under a bathroom vanity sink" loading="lazy" decoding="async" srcset="../photos/plumbing-fixture-001-480.webp 480w, ../photos/plumbing-fixture-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/plumbing-fixture-001.jpg" alt="Plumber replacing a faucet under a bathroom vanity sink (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/plumbing-fixture-001-480.webp 480w, ../photos/plumbing-fixture-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
-                  <span class="lang-en">Fixture Replacement & Repair</span>
+                  <span class="lang-en">Fixture Replacement &amp; Repair</span>
                   <span class="lang-zh">配件更换与维修</span>
                   <span class="lang-es">Reemplazo y reparación de accesorios</span>
                   <span class="lang-vi"></span>
@@ -833,7 +857,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </div>
             </article>
             <article class="service-card">
-              <img class="service-card__image" src="../photos/plumbing-emergency-001.jpg" alt="Plumber repairing a burst pipe under a residential floor" loading="lazy" decoding="async" srcset="../photos/plumbing-emergency-001-480.webp 480w, ../photos/plumbing-emergency-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
+              <img class="service-card__image" src="../photos/plumbing-emergency-001.jpg" alt="Plumber repairing a burst pipe under a residential floor (illustrative image)" loading="lazy" data-origin="generated" decoding="async" srcset="../photos/plumbing-emergency-001-480.webp 480w, ../photos/plumbing-emergency-001-800.webp 800w" sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 420px">
               <div class="service-card__body">
                 <h3 class="service-card__title">
                   <span class="lang-en">Emergency Plumbing</span>
@@ -877,8 +901,8 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               </h2>
               <div class="lang-en">
                 <p>Ray became a licensed plumber after completing his apprenticeship and started Pro Plumbing STL to serve homeowners in Ballwin and Chesterfield — the areas he grew up in and knows house by house.</p>
-                <p>Over 20 years, Ray has built a reputation for showing up when he says, quoting fairly, and explaining what's actually wrong instead of upselling parts you don't need. Most of his new clients come from neighbors who won't call anyone else.</p>
-                <p>Licensed for all residential and light commercial plumbing. Drain clearing, water heater service, fixture replacement, and leak repair. Free estimates. If you have water where you don't want it — or no water where you need it — Ray can fix it.</p>
+                <p>Over 20 years, Ray has built a reputation for showing up when he says, quoting fairly, and explaining what&#x27;s actually wrong instead of upselling parts you don&#x27;t need. Most of his new clients come from neighbors who won&#x27;t call anyone else.</p>
+                <p>Licensed for all residential and light commercial plumbing. Drain clearing, water heater service, fixture replacement, and leak repair. Free estimates. If you have water where you don&#x27;t want it — or no water where you need it — Ray can fix it.</p>
               </div>
               <div class="lang-zh">
                 <p>Ray 完成学徒期后取得持牌水管工资格，随后创立了 Pro Plumbing STL，专门服务 Ballwin 和 Chesterfield 的房主——这正是他成长的地方，每条街道他都了如指掌。</p>
@@ -941,17 +965,17 @@ html[data-recipe="field-ledger"] .service-card__body::before {
             <article class="review-card">
               <div class="review-card__stars" aria-label="5 star review">★★★★★</div>
               <blockquote>
-                <span class="lang-en">Woke up to a flooded basement from a burst pipe. Called Ray at 7am and he was at our house by 8:30. Had it fixed and the water shut off before I even got to work. Incredibly responsive — I won't call anyone else.</span>
+                <span class="lang-en">Woke up to a flooded basement from a burst pipe. Called Ray at 7am and he was at our house by 8:30. Had it fixed and the water shut off before I even got to work. Incredibly responsive — I won&#x27;t call anyone else.</span>
                 <span class="lang-zh">早上醒来发现地下室被爆裂的管道淹了。早上7点打给 Ray，8点半他就到了我家。在我到公司之前就修好并关了水阀。响应速度令人叹服——我再也不会找其他人了。</span>
                 <span class="lang-es">Me desperté con el sótano inundado por una cañería reventada. Llamé a Ray a las 7am y estaba en nuestra casa a las 8:30. Lo reparó y cerró el agua antes de que yo llegara al trabajo. Increíblemente receptivo — no llamaré a nadie más.</span>
                 <span class="lang-vi"></span>
               </blockquote>
-              <p class="review-card__name">— Kevin & Amy S. — Ballwin</p>
+              <p class="review-card__name">— Kevin &amp; Amy S. — Ballwin</p>
             </article>
             <article class="review-card">
               <div class="review-card__stars" aria-label="5 star review">★★★★★</div>
               <blockquote>
-                <span class="lang-en">Had two other plumbers tell me I needed a new water heater. Ray came, flushed it, replaced the anode rod, and said it had at least five more years. Saved me $1,200 and it's been running perfectly for two years since.</span>
+                <span class="lang-en">Had two other plumbers tell me I needed a new water heater. Ray came, flushed it, replaced the anode rod, and said it had at least five more years. Saved me $1,200 and it&#x27;s been running perfectly for two years since.</span>
                 <span class="lang-zh">另外两位水管工都说我需要换热水器。Ray 来了之后冲洗了设备、更换了阳极棒，说还能再用至少五年。为我省了1200美元，而且两年来运行完美。</span>
                 <span class="lang-es">Dos plomeros me dijeron que necesitaba un calentador de agua nuevo. Ray vino, lo vació, reemplazó el ánodo y dijo que tenía al menos cinco años más. Me ahorró $1,200 y ha funcionado perfectamente durante dos años.</span>
                 <span class="lang-vi"></span>
@@ -966,7 +990,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
                 <span class="lang-es">Ray reemplazó dos inodoros, un grifo de cocina y reparó un desagüe lento en nuestro baño principal, todo en una sola visita. Precio justo cotizado de antemano, sin sorpresas en la factura. Así es como se ve la plomería honesta.</span>
                 <span class="lang-vi"></span>
               </blockquote>
-              <p class="review-card__name">— Tom & Linda B. — Manchester</p>
+              <p class="review-card__name">— Tom &amp; Linda B. — Manchester</p>
             </article>
           </div>
           <div class="reviews-footer">
@@ -1011,7 +1035,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
                 <span class="lang-zh">今日营业：</span>
                 <span class="lang-es">Hoy:</span>
                 <span class="lang-vi">Hôm Nay:</span>
-                7:00 am – 7:00 pm
+                <span data-today-hours>7:00 am – 7:00 pm</span>
               </p>
               <table class="hours-table" aria-label="Weekly business hours">
                 <tbody>
@@ -1052,7 +1076,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
               <p class="contact-address">📍 4815 Lemay Ferry Rd, Ballwin, MO 63021</p>
               <div class="map-wrap">
                 <iframe
-                  src="https://maps.google.com/maps?q=4815+Lemay+Ferry+Rd+Ballwin+MO+63021&output=embed&z=15"
+                  src="https://maps.google.com/maps?q=4815+Lemay+Ferry+Rd+Ballwin+MO+63021&amp;output=embed&amp;z=15"
                   title="Map showing Pro Plumbing STL at 4815 Lemay Ferry Rd, Ballwin, MO 63021"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -1060,7 +1084,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
                 </iframe>
               </div>
               <div class="map-actions">
-                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
+                <a class="button button--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener"><span class="lang-en">📍 Get Directions</span><span class="lang-zh">📍 查看路线</span><span class="lang-es">📍 Ver cómo llegar</span><span class="lang-vi">📍 Chỉ Đường</span></a>
               </div>
             </article>
           </div>
@@ -1096,7 +1120,7 @@ html[data-recipe="field-ledger"] .service-card__body::before {
         <span class="mobile-call-bar__number">(314) 555-0284</span>
       </span>
     </a>
-    <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener">
+    <a class="mobile-call-bar__directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=4815+Lemay+Ferry+Rd%2C+Ballwin%2C+MO+63021" target="_blank" rel="noopener">
       <span class="mobile-call-bar__icon">📍</span>
       <span class="mobile-call-bar__label"><span class="lang-en">Directions</span><span class="lang-zh">查看路线</span><span class="lang-es">Ver cómo llegar</span><span class="lang-vi">Chỉ Đường</span></span>
     </a>
@@ -1153,5 +1177,74 @@ html[data-recipe="field-ledger"] .service-card__body::before {
       });
     })();
   </script>
+<p class="illustrative-note">Photos on this page are illustrative and do not show this business.</p>
+<script type="application/json" id="open-status-data">{"tz": "America/Chicago", "days": [{"raw": "Closed"}, {"raw": "7:00 am – 7:00 pm", "open": 420, "close": 1140}, {"raw": "7:00 am – 7:00 pm", "open": 420, "close": 1140}, {"raw": "7:00 am – 7:00 pm", "open": 420, "close": 1140}, {"raw": "7:00 am – 7:00 pm", "open": 420, "close": 1140}, {"raw": "7:00 am – 7:00 pm", "open": 420, "close": 1140}, {"raw": "8:00 am – 4:00 pm", "open": 480, "close": 960}], "text": {"open": {"en": "Open now", "zh": "营业中", "es": "Abierto ahora", "vi": "Đang mở cửa"}, "closed": {"en": "Closed now", "zh": "已打烊", "es": "Cerrado ahora", "vi": "Đã đóng cửa"}}}</script>
+<script id="open-status">
+/* open_status.js — injected by scripts/enhance_html.py together with
+   a JSON data block (element id: open-status-data).
+
+   Replaces the build-time "Open Now" text and "Today: …" hours with values computed
+   when the page is viewed, in the shop's own time zone. If today's hours are not in
+   the data, the status element is removed: the page then makes no claim. */
+(function () {
+  var holder = document.getElementById("open-status-data");
+  if (!holder) return;
+  var cfg;
+  try { cfg = JSON.parse(holder.textContent); } catch (e) { cfg = null; }
+  var statusEls = document.querySelectorAll("[data-open-status]");
+  var todayEls = document.querySelectorAll("[data-today-hours]");
+
+  function removeStatus() {
+    statusEls.forEach(function (el) { el.remove(); });
+  }
+
+  var parts = null;
+  try {
+    if (cfg) {
+      parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: cfg.tz, weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date());
+    }
+  } catch (e) { parts = null; }
+  if (!cfg || !parts) { removeStatus(); return; }
+
+  var get = function (type) {
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+    return "";
+  };
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var dayIndex = names.indexOf(get("weekday"));
+  var minutes = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+  if (dayIndex < 0 || isNaN(minutes)) { removeStatus(); return; }
+
+  var today = cfg.days[dayIndex];
+  var yesterday = cfg.days[(dayIndex + 6) % 7];
+  if (!today) { removeStatus(); return; }
+
+  todayEls.forEach(function (el) { el.textContent = today.raw; });
+
+  function spansMidnight(day) { return day && day.open != null && day.close < day.open; }
+  var open = false;
+  if (today.open != null) {
+    open = spansMidnight(today) ? minutes >= today.open : (minutes >= today.open && minutes < today.close);
+  }
+  if (!open && spansMidnight(yesterday)) open = minutes < yesterday.close;
+
+  var text = open ? cfg.text.open : cfg.text.closed;
+  statusEls.forEach(function (el) {
+    el.classList.remove("status--open", "status--closed");
+    el.classList.add(open ? "status--open" : "status--closed");
+    el.textContent = "";
+    Object.keys(text).forEach(function (lang) {
+      // only languages this page can switch to; others would show next to the English
+      if (lang !== "en" && !document.querySelector('.lang-btn[data-lang="' + lang + '"]')) return;
+      var span = document.createElement("span");
+      span.className = "lang-" + lang;
+      span.textContent = text[lang];
+      el.appendChild(span);
+    });
+  });
+})();
+</script>
 </body>
 </html>
